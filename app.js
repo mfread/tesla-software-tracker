@@ -1,4 +1,4 @@
-const APP_VERSION = "5.11";
+const APP_VERSION = "5.12";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -452,6 +452,28 @@ const APP_VERSION = "5.11";
       return out;
     }
 
+    // Tracker-reported countries only. Does not treat "Seen in one of your cars"
+    // as a tracker report for the car's residence country.
+    function trackerCountries(version) {
+      const out = [];
+      const m = metaFor(version);
+      const by = m.seenByHw || {};
+      ["hw4", "hw3"].forEach(k => {
+        const info = by[k] || {};
+        (info.countries || []).forEach(c => {
+          const code = iso2(c);
+          if (code.length === 2 && !out.includes(code)) out.push(code);
+        });
+      });
+      if (out.length) return out;
+      const raw = (SEEN_IN[version] || []).map(iso2).filter(c => c.length === 2);
+      const local = new Set(ownerCountriesFor(version));
+      const nonLocal = raw.filter(c => !local.has(c));
+      // Whole list is trusted only when a non-local country is present.
+      // A list that is only the local car country was injected, not reported.
+      return nonLocal.length ? raw : [];
+    }
+
     function allSnapshotCountries() {
       const set = {};
       Object.keys(SEEN_IN || {}).forEach(ver => {
@@ -626,8 +648,9 @@ const APP_VERSION = "5.11";
         if (hw === "4" && !tags.hw4) return false;
         if (verQ && !(r.version + " " + r.trunk).toLowerCase().includes(verQ)) return false;
         const seenList = seenCodes(r.version);
+        const trackerList = trackerCountries(r.version);
         if (cc) {
-          if (!seenList.includes(cc)) return false;
+          if (!trackerList.includes(cc)) return false;
         } else if (seen === "yes" && !seenList.length) return false;
         const fsdOnly = (r.fsd || "").toLowerCase();
         const none = !fsdOnly || fsdOnly === "—" || /^none/.test(fsdOnly) || /no new fsd|no lite|no fsd/.test(fsdOnly);
