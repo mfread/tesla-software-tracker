@@ -1,4 +1,4 @@
-const APP_VERSION = "5.15";
+const APP_VERSION = "5.16";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -627,14 +627,71 @@ const APP_VERSION = "5.15";
       return (v || "").split(".").map(n => String(n).padStart(4, "0")).join(".");
     }
 
+
+    const COUNTRY_NAME = {
+      AU:"Australia", NZ:"New Zealand", US:"United States", CA:"Canada", MX:"Mexico",
+      GB:"United Kingdom", IE:"Ireland", DE:"Germany", FR:"France", NL:"Netherlands",
+      BE:"Belgium", DK:"Denmark", NO:"Norway", SE:"Sweden", FI:"Finland", ES:"Spain",
+      PT:"Portugal", IT:"Italy", CH:"Switzerland", AT:"Austria", CZ:"Czechia",
+      PL:"Poland", HU:"Hungary", RO:"Romania", GR:"Greece", TR:"Turkey", IL:"Israel",
+      AE:"United Arab Emirates", SA:"Saudi Arabia", KR:"South Korea", JP:"Japan",
+      CN:"China", TW:"Taiwan", HK:"Hong Kong", SG:"Singapore", MY:"Malaysia",
+      TH:"Thailand", PH:"Philippines", ID:"Indonesia", IN:"India", ZA:"South Africa",
+      BR:"Brazil", AR:"Argentina", CL:"Chile", CO:"Colombia", PR:"Puerto Rico",
+      LU:"Luxembourg", SI:"Slovenia", SK:"Slovakia", HR:"Croatia", BG:"Bulgaria",
+      UA:"Ukraine", RU:"Russia", QA:"Qatar", KW:"Kuwait", OM:"Oman", BH:"Bahrain",
+      IS:"Iceland", LT:"Lithuania", LV:"Latvia", EE:"Estonia", CY:"Cyprus", MT:"Malta"
+    };
+    function countryName(code) {
+      return COUNTRY_NAME[code] || code || "Any country";
+    }
+
     function fillCountryFilter() {
       const sel = document.getElementById("f-cc");
       if (!sel) return;
       const keep = sel.value;
       const codes = allSnapshotCountries();
-      sel.innerHTML = `<option value="">Any</option>` + codes.map(c => `<option value="${c}">${c}</option>`).join("");
+      sel.innerHTML = `<option value="">Any</option>` + codes.map(c => `<option value="${c}" title="${countryName(c)}">${c}</option>`).join("");
       if (keep && [...sel.options].some(o => o.value === keep)) sel.value = keep;
+      buildCountryPicker(sel, codes);
     }
+
+    function buildCountryPicker(sel, codes) {
+      let wrap = document.getElementById("cc-picker");
+      if (!wrap) {
+        wrap = document.createElement("div");
+        wrap.id = "cc-picker";
+        wrap.className = "cc-picker";
+        sel.parentNode.insertBefore(wrap, sel);
+        sel.classList.add("cc-native");
+        document.addEventListener("click", (e) => {
+          if (!wrap.contains(e.target)) wrap.classList.remove("open");
+        });
+      }
+      const current = sel.value;
+      const label = current ? current : "Any";
+      const tip = current ? countryName(current) : "Any country";
+      wrap.innerHTML = `
+        <button type="button" class="cc-btn" title="${tip}">${label}</button>
+        <div class="cc-list">
+          <div class="cc-item" data-v="" title="Any country"><span>Any</span><span class="cc-name">Any country</span></div>
+          ${codes.map(c => `<div class="cc-item${c === current ? " on" : ""}" data-v="${c}" title="${countryName(c)}"><span>${c}</span><span class="cc-name">${countryName(c)}</span></div>`).join("")}
+        </div>`;
+      wrap.querySelector(".cc-btn").onclick = (e) => {
+        e.stopPropagation();
+        wrap.classList.toggle("open");
+      };
+      wrap.querySelectorAll(".cc-item").forEach(item => {
+        item.onclick = (e) => {
+          e.stopPropagation();
+          sel.value = item.getAttribute("data-v") || "";
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+          wrap.classList.remove("open");
+          buildCountryPicker(sel, codes);
+        };
+      });
+    }
+
 
     function fsdMajorsInSources() {
       const found = new Set();
