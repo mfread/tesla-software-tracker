@@ -1,4 +1,4 @@
-const APP_VERSION = "5.17";
+const APP_VERSION = "5.18";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -575,6 +575,31 @@ const APP_VERSION = "5.17";
     }
 
 
+
+    function oldestLastSeen(version) {
+      const m = metaFor(version);
+      const by = m.seenByHw || {};
+      const raw = [];
+      ["hw4", "hw3"].forEach(k => {
+        const d = by[k] && by[k].last;
+        if (d) raw.push(String(d));
+      });
+      if (m.last) raw.push(String(m.last));
+      const iso = raw.map(d => {
+        const m = d.match(/(\d{4})-(\d{2})-(\d{2})/);
+        return m ? m[0] : "";
+      }).filter(Boolean);
+      if (!iso.length) return "";
+      iso.sort();
+      return iso[0];
+    }
+
+    function firstSeenDate(version, first) {
+      const own = String(first || "").trim();
+      if (own && own !== "—" && own !== "-") return own;
+      return oldestLastSeen(version);
+    }
+
     function applyActiveCarCollapsed() {
       const body = document.getElementById("active-car-body");
       const btn = document.getElementById("toggle-active-car");
@@ -766,8 +791,8 @@ const APP_VERSION = "5.17";
       rows.sort((a, b) => {
         let av = a[key] || "", bv = b[key] || "";
         if (key === "version" || key === "first") {
-          av = key === "version" ? verKey(a.version) : a.first;
-          bv = key === "version" ? verKey(b.version) : b.first;
+          av = key === "version" ? verKey(a.version) : firstSeenDate(a.version, a.first);
+          bv = key === "version" ? verKey(b.version) : firstSeenDate(b.version, b.first);
         }
         return av < bv ? -tableSort.dir : av > bv ? tableSort.dir : 0;
       });
@@ -800,7 +825,7 @@ const APP_VERSION = "5.17";
           <td>${hwHtml}</td>
           <td>${fsdFromHw(r.hw, r.fsd)}</td>
           <td>${r.fleet}</td>
-          <td>${fmtDate(r.first) || "—"}</td>
+          <td>${fmtDate(firstSeenDate(r.version, r.first)) || "—"}</td>
           <td>${seenLines(r.version)}</td>
           <td>${[includesLine(r.version), stripFsdSentences(clarifyNote(r.note))].filter(Boolean).join(" ") || "—"}</td>
         </tr>`;
@@ -1503,7 +1528,7 @@ const APP_VERSION = "5.17";
       document.getElementById("details-body").innerHTML = `
         <dl>
           <dt>Version</dt><dd>${version || "—"}</dt>
-          <dt>First seen</dt><dd>${fmtDate(m.first) || "—"}</dd>
+          <dt>First seen</dt><dd>${fmtDate(firstSeenDate(version, m.first)) || "—"}</dd>
           <dt>Approx. fleet share globally</dt><dd>${m.fleet || "—"}</dd>
           <dt>FSD build</dt><dd>${fsdFromHw(m.hw, m.fsd) || "—"}</dd>
           <dt>Observed on</dt><dd>${m.hw || "—"} (tracker observations, not a guarantee for every car)</dd>
