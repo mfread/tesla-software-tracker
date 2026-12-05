@@ -1,4 +1,4 @@
-const APP_VERSION = "5.16";
+const APP_VERSION = "5.17";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -695,7 +695,9 @@ const APP_VERSION = "5.16";
 
     function fsdMajorsInSources() {
       const found = new Set();
-      const re = /\bv?(\d{2})\.\d+/gi;
+      // Only real FSD mentions: "FSD v14.3", "FSD 15.0", "v14.3 Lite".
+      // Does not match software numbers like 2026.20.6.
+      const re = /(?:FSD\s*v?|\bv)(\d{2})\.\d+/gi;
       const scan = (text) => {
         String(text || "").replace(re, (_, maj) => { found.add(Number(maj)); return _; });
       };
@@ -703,9 +705,8 @@ const APP_VERSION = "5.16";
         const m = META[ver] || {};
         scan(m.fsd);
         scan(m.note);
-        scan(m.hw);
       });
-      return [...found].filter(n => n >= 10 && n <= 30).sort((a, b) => a - b);
+      return [...found].filter(n => n >= 10 && n <= 20).sort((a, b) => a - b);
     }
 
     function fillFsdFilter() {
