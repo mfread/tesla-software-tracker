@@ -1,4 +1,4 @@
-const APP_VERSION = "5.18";
+const APP_VERSION = "5.19";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -689,7 +689,7 @@ const APP_VERSION = "5.18";
         wrap.className = "cc-picker";
         sel.parentNode.insertBefore(wrap, sel);
         sel.classList.add("cc-native");
-        document.addEventListener("click", (e) => {
+        document.addEventListener("mousedown", (e) => {
           if (!wrap.contains(e.target)) wrap.classList.remove("open");
         });
       }
@@ -702,18 +702,20 @@ const APP_VERSION = "5.18";
           <div class="cc-item" data-v="" title="Any country"><span>Any</span><span class="cc-name">Any country</span></div>
           ${codes.map(c => `<div class="cc-item${c === current ? " on" : ""}" data-v="${c}" title="${countryName(c)}"><span>${c}</span><span class="cc-name">${countryName(c)}</span></div>`).join("")}
         </div>`;
-      wrap.querySelector(".cc-btn").onclick = (e) => {
+      wrap.querySelector(".cc-btn").addEventListener("mousedown", (e) => {
+        e.preventDefault();
         e.stopPropagation();
         wrap.classList.toggle("open");
-      };
+      });
       wrap.querySelectorAll(".cc-item").forEach(item => {
-        item.onclick = (e) => {
+        item.addEventListener("mousedown", (e) => {
+          e.preventDefault();
           e.stopPropagation();
-          sel.value = item.getAttribute("data-v") || "";
-          sel.dispatchEvent(new Event("change", { bubbles: true }));
+          const value = item.getAttribute("data-v") || "";
+          sel.value = value;
           wrap.classList.remove("open");
-          buildCountryPicker(sel, codes);
-        };
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+        });
       });
     }
 
