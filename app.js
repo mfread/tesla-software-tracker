@@ -1,4 +1,4 @@
-const APP_VERSION = "5.12";
+const APP_VERSION = "5.13";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -647,10 +647,12 @@ const APP_VERSION = "5.12";
         if (hw === "3" && !tags.hw3) return false;
         if (hw === "4" && !tags.hw4) return false;
         if (verQ && !(r.version + " " + r.trunk).toLowerCase().includes(verQ)) return false;
+        const seenText = seenLines(r.version);
         const seenList = seenCodes(r.version);
-        const trackerList = trackerCountries(r.version);
         if (cc) {
-          if (!trackerList.includes(cc)) return false;
+          // Match only what the Seen in column actually prints.
+          const shown = (seenText.match(/\b[A-Z]{2}\b/g) || []);
+          if (!shown.includes(cc)) return false;
         } else if (seen === "yes" && !seenList.length) return false;
         const fsdOnly = (r.fsd || "").toLowerCase();
         const none = !fsdOnly || fsdOnly === "—" || /^none/.test(fsdOnly) || /no new fsd|no lite|no fsd/.test(fsdOnly);
