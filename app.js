@@ -1,4 +1,4 @@
-const APP_VERSION = "5.14";
+const APP_VERSION = "5.15";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -636,6 +636,37 @@ const APP_VERSION = "5.14";
       if (keep && [...sel.options].some(o => o.value === keep)) sel.value = keep;
     }
 
+    function fsdMajorsInSources() {
+      const found = new Set();
+      const re = /\bv?(\d{2})\.\d+/gi;
+      const scan = (text) => {
+        String(text || "").replace(re, (_, maj) => { found.add(Number(maj)); return _; });
+      };
+      Object.keys(META || {}).forEach(ver => {
+        const m = META[ver] || {};
+        scan(m.fsd);
+        scan(m.note);
+        scan(m.hw);
+      });
+      return [...found].filter(n => n >= 10 && n <= 30).sort((a, b) => a - b);
+    }
+
+    function fillFsdFilter() {
+      const sel = document.getElementById("f-fsd");
+      if (!sel) return;
+      const keep = sel.value;
+      const majors = fsdMajorsInSources();
+      const opts = [
+        '<option value="">Any</option>',
+        '<option value="none">None</option>',
+        '<option value="lite">Lite</option>'
+      ];
+      majors.forEach(n => opts.push(`<option value="v${n}">v${n}.x</option>`));
+      opts.push('<option value="any">Any FSD</option>');
+      sel.innerHTML = opts.join("");
+      if (keep && [...sel.options].some(o => o.value === keep)) sel.value = keep;
+    }
+
     function applyTableFilters(rows) {
       const hw = document.getElementById("f-hw").value;
       const verQ = (document.getElementById("f-ver").value || "").trim().toLowerCase();
@@ -659,12 +690,11 @@ const APP_VERSION = "5.14";
         const has = (re) => re.test(fsdOnly);
         if (fsd === "none" && !none) return false;
         if (fsd === "lite" && !has(/lite/)) return false;
-        if (fsd === "v10" && !has(/v10|\b10\.\d/)) return false;
-        if (fsd === "v11" && !has(/v11|\b11\.\d/)) return false;
-        if (fsd === "v12" && !has(/v12|\b12\.\d/)) return false;
-        if (fsd === "v13" && !has(/v13|\b13\.\d/)) return false;
-        if (fsd === "v14" && !has(/v14|\b14\.\d/)) return false;
-        if (fsd === "v15" && !has(/v15|\b15\.\d/)) return false;
+        const maj = fsd.match(/^v(\d{2})$/);
+        if (maj) {
+          const n = maj[1];
+          if (!has(new RegExp("v" + n + "|\\b" + n + "\\.\\d"))) return false;
+        }
         if (fsd === "any" && none) return false;
         return true;
       });
@@ -672,6 +702,7 @@ const APP_VERSION = "5.14";
 
     function renderTable() {
       fillCountryFilter();
+      fillFsdFilter();
       let rows = applyTableFilters(collectLeaves());
       const key = tableSort.key;
       rows.sort((a, b) => {
@@ -1959,6 +1990,7 @@ const APP_VERSION = "5.14";
     updateCacheStatus();
     rebuildVisuals();
     fillCountryFilter();
+    fillFsdFilter();
     setView(currentView);
     document.getElementById("year-select").onchange = (e) => loadYear(e.target.value, false);
     window.addEventListener("resize", () => buildTree());
