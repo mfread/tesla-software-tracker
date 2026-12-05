@@ -1,4 +1,4 @@
-const APP_VERSION = "5.13";
+const APP_VERSION = "5.14";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -664,6 +664,7 @@ const APP_VERSION = "5.13";
         if (fsd === "v12" && !has(/v12|\b12\.\d/)) return false;
         if (fsd === "v13" && !has(/v13|\b13\.\d/)) return false;
         if (fsd === "v14" && !has(/v14|\b14\.\d/)) return false;
+        if (fsd === "v15" && !has(/v15|\b15\.\d/)) return false;
         if (fsd === "any" && none) return false;
         return true;
       });
