@@ -337,3 +337,28 @@
 .referral {
   margin: 8px 0 0;
 }
+
+
+/* Country picker with hover name */
+.cc-native { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.cc-picker { position: relative; }
+.cc-btn {
+  min-width: 72px; text-align: left; cursor: pointer;
+  background: var(--panel); color: var(--text); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px; font: inherit; font-size: 0.85rem;
+}
+.cc-picker.open .cc-btn { border-color: var(--accent); }
+.cc-list {
+  display: none; position: absolute; top: calc(100% + 4px); left: 0; z-index: 30;
+  min-width: 220px; max-height: 280px; overflow: auto;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+}
+.cc-picker.open .cc-list { display: block; }
+.cc-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 6px 10px; cursor: pointer; font-size: 0.85rem;
+}
+.cc-item:hover, .cc-item.on { background: var(--accent); color: #fff; }
+.cc-name { color: var(--muted); font-size: 0.78rem; }
+.cc-item:hover .cc-name, .cc-item.on .cc-name { color: #fff; }
