@@ -1,4 +1,4 @@
-const APP_VERSION = "5.19";
+const APP_VERSION = "5.20";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -1597,7 +1597,7 @@ const APP_VERSION = "5.19";
 
     function applySnapshot(data) {
       if (!snapshotHasPayload(data)) return false;
-      const date = data.snapshot || data.DATA_SNAPSHOT;
+      const date = data.snapshot || data.DATA_SNAPSHOT || data.date;
       if (date && String(date).trim()) DATA_SNAPSHOT = String(date).trim();
       const meta = data.meta || data.META;
       if (meta && typeof meta === "object" && Object.keys(meta).length) {
@@ -1636,7 +1636,8 @@ const APP_VERSION = "5.19";
     }
 
     async function fetchJson(url) {
-      const res = await fetch(url, { cache: "no-store" });
+      const bust = url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
+      const res = await fetch(bust, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status + " " + url);
       const data = await res.json();
       if (!data || typeof data !== "object") throw new Error("Not JSON: " + url);
