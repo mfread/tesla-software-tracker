@@ -245,6 +245,18 @@
             "name": "2026.38.6.12",
             "type": "point",
             "version": "2026.38.6.12"
+          },
+          {
+            "name": "2026.38.3.1",
+            "type": "leaf",
+            "version": "2026.38.3.1",
+            "children": []
+          },
+          {
+            "name": "2026.38.3.2",
+            "type": "leaf",
+            "version": "2026.38.3.2",
+            "children": []
           }
         ]
       },
@@ -807,6 +819,123 @@
         }
       },
       "note": "AU/NZ HW4 FSD v14.3.12. Same Down Under stack as 2026.38.5.5 plus security fixes. Teslascope sample about 144 Australia and 8 New Zealand."
+    },
+    "2026.32.3": {
+      "hw": "HW3 + HW4",
+      "fsd": "\u2014",
+      "first": "2026-09-10",
+      "last": "2026-09-10",
+      "seenIn": [
+        "AU"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-09-10",
+          "countries": [
+            "AU"
+          ],
+          "models": [
+            "MY"
+          ]
+        }
+      },
+      "note": "Recall notice and wheel selection. First seen 10-Sep-26. Teslascope sample about 3 Australia."
+    },
+    "2026.38.3.1": {
+      "hw": "HW3 + HW4",
+      "fsd": "\u2014",
+      "first": "2026-10-08",
+      "last": "2026-10-08",
+      "seenIn": [
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-08",
+          "countries": [
+            "NZ"
+          ],
+          "models": [
+            "M3",
+            "MY"
+          ]
+        }
+      },
+      "note": "Emergency Drive Away, Halloween Mode, Set Arrival Energy. First seen 08-Oct-26. Teslascope sample is New Zealand."
+    },
+    "2026.38.3.2": {
+      "hw": "HW3 + HW4",
+      "fsd": "\u2014",
+      "first": "2026-10-23",
+      "last": "2026-10-23",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-23",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "M3",
+            "MY"
+          ]
+        }
+      },
+      "note": "Security improvements. First seen 23-Oct-26. Teslascope sample about 1 Australia and 2 New Zealand."
+    },
+    "2026.38.6.1": {
+      "hw": "HW3",
+      "fsd": "\u2014",
+      "first": "2026-10-30",
+      "last": "2026-12-06",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-12-06",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "M3",
+            "MY"
+          ]
+        }
+      },
+      "note": "Minor fixes. Current AU/NZ HW3 build. First seen 30-Oct-26. Teslascope sample about 129 Australia and 8 New Zealand. Not seen on HW4."
+    },
+    "2026.44.3.1": {
+      "hw": "HW3 + HW4",
+      "fsd": "\u2014",
+      "first": "2026-11-27",
+      "last": "2026-12-05",
+      "seenIn": [
+        "US",
+        "CA",
+        "GB",
+        "TH"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-12-05",
+          "countries": [
+            "US",
+            "CA"
+          ],
+          "models": [
+            "M3",
+            "MY"
+          ]
+        }
+      },
+      "note": "Minor fixes. First seen 27-Nov-26. Teslascope lists North America, Europe, Taiwan and Thailand. Not in the AU/NZ sample, though a saved car has it."
     }
   },
   "leafState": {
