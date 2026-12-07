@@ -1,4 +1,4 @@
-const APP_VERSION = "5.20";
+const APP_VERSION = "5.21";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -408,6 +408,24 @@ const APP_VERSION = "5.20";
       return sentences.join(" ");
     }
 
+    function noteForFilter(note, onlyHw) {
+      let t = stripFsdSentences(clarifyNote(note)) || "";
+      if (!onlyHw) return t;
+      if (onlyHw === "4") t = t.replace(/HW3[^.]*(?:\.|,)?/gi, "").replace(/\(HW3[^)]*\)/gi, "");
+      if (onlyHw === "3") t = t.replace(/HW4[^.]*(?:\.|,)?/gi, "").replace(/\(HW4[^)]*\)/gi, "");
+      return t.replace(/\s{2,}/g, " ").replace(/\(\s*,/g, "(").replace(/,\s*\)/g, ")").trim();
+    }
+
+    function fsdForFilter(hw, fsd, onlyHw) {
+      const text = fsdFromHw(hw, fsd);
+      if (!onlyHw) return text;
+      const sentences = String(text || "").split(/(?<=[.!?])\s+/).filter(Boolean);
+      const keep = sentences.filter(s => onlyHw === "4" ? /HW4|AI4/i.test(s) : /HW3|AI3|Lite/i.test(s));
+      if (keep.length) return keep.join(" ");
+      if (/no fsd/i.test(text)) return text;
+      return "No FSD found on this exact build";
+    }
+
     function fsdFromHw(hw, fsd) {
       const sentences = fsdSentences(fsd);
       if (sentences.length) return sentences.join(" ");
@@ -520,7 +538,7 @@ const APP_VERSION = "5.20";
       return MODEL_ORDER.filter(c => out.includes(c));
     }
 
-    function seenLines(version) {
+    function seenLines(version, onlyHw) {
       const m = metaFor(version);
       const codes = seenCodes(version);
       const hw = parseHw(m.hw);
@@ -569,6 +587,12 @@ const APP_VERSION = "5.20";
       if (!lines.length && (codes.length || m.last || m.first)) {
         const d = fmtDate(m.last || m.first);
         lines.push("Last seen" + (d ? " on " + d : "") + (codes.length ? " in " + codes.join(", ") : ""));
+      }
+      if (onlyHw === "4" || onlyHw === "3") {
+        const key = onlyHw === "4" ? "hw4" : "hw3";
+        const label = onlyHw === "4" ? "HW4" : "HW3";
+        const p = pack(key);
+        return phrase(label, p.d, p.cc, p.models) || "—";
       }
       if (!lines.length) return "Seen in — (no country samples in this snapshot or saved cars)";
       return lines.join("<br>");
@@ -820,16 +844,20 @@ const APP_VERSION = "5.20";
         const tags = parseHw(r.hw);
         const cls = [isCur ? "current" : "", exact && !isCur ? "history" : "", isNext ? "next" : "", !onlyCar && grey && !exact && !isNext ? "greyed" : ""].filter(Boolean).join(" ");
         const badge = isCur ? `<span class="pill now">NOW</span>` : (isNext ? `<span class="pill next">NEXT</span>` : (idx >= 0 ? `<span class="pill hist">#${idx + 1}</span>` : ""));
-        const hwHtml = (tags.hw3 ? `<span class="hw-mini hw3">HW3</span>` : "") + (tags.hw4 ? `<span class="hw-mini hw4">HW4</span>` : (tags.hw3 ? "" : "—"));
+        const hwFilter = document.getElementById("f-hw").value;
+        const show3 = tags.hw3 && hwFilter !== "4";
+        const show4 = tags.hw4 && hwFilter !== "3";
+        const hwHtml = (show3 ? `<span class="hw-mini hw3">HW3</span>` : "") + (show4 ? `<span class="hw-mini hw4">HW4</span>` : "") || "—";
+        const fsdHtml = fsdForFilter(r.hw, r.fsd, hwFilter);
         return `<tr class="${cls}" data-ver="${r.version}">
           <td>${badge}${r.version}</td>
           <td>${r.trunk}</td>
           <td>${hwHtml}</td>
-          <td>${fsdFromHw(r.hw, r.fsd)}</td>
+          <td>${fsdHtml}</td>
           <td>${r.fleet}</td>
           <td>${fmtDate(firstSeenDate(r.version, r.first)) || "—"}</td>
-          <td>${seenLines(r.version)}</td>
-          <td>${[includesLine(r.version), stripFsdSentences(clarifyNote(r.note))].filter(Boolean).join(" ") || "—"}</td>
+          <td>${seenLines(r.version, hwFilter)}</td>
+          <td>${[includesLine(r.version), noteForFilter(r.note, hwFilter)].filter(Boolean).join(" ") || "—"}</td>
         </tr>`;
       }).join("");
       document.getElementById("table-count").textContent = rows.length + " rows";
