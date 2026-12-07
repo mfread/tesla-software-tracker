@@ -1,6 +1,7 @@
 {
-  "date": "2026-12-06",
-  "note": "Daily snapshot 06-Dec-26. Recent rollouts of 2026.44.3.2 and 2026.38.6.12 continuing.",
+  "snapshot": "2026-12-07",
+  "date": "2026-12-07",
+  "note": "Daily snapshot 07-Dec-26. Retry update. Refreshed 2026.44.3.2, 2026.38.6.12, 2026.38.5.6 AU/NZ. Filled incomplete FSD. Kept all prior leaves.",
   "tree": {
     "name": "2026",
     "type": "year",
@@ -324,211 +325,551 @@
     ]
   },
   "meta": {
-    "2026.38.6.12": {
+    "2026.16.6": {
+      "first": "2026-06-19",
       "hw": "HW4",
-      "fsd": "HW4 has FSD v15.0.2.",
-      "last": "2026-12-05",
-      "first": "2026-12-02",
-      "fleet": "Teslascope ~1%, early US HW4 Model Y",
-      "note": "Early continuing United States HW4 Model Y rollout. Last wave 05-Dec-26. Seen in United States.",
-      "models": [
-        "MY"
-      ],
-      "seenByHw": {
-        "hw4": {
-          "last": "2026-12-05",
-          "countries": [
-            "US"
-          ],
-          "models": [
-            "MY"
-          ]
-        }
-      },
+      "fsd": "HW4 has FSD v14.3.3.",
+      "last": "2026-11-01",
       "seenIn": [
-        "US"
-      ],
-      "released": "2026-12-02"
-    },
-    "2026.44.3.2": {
-      "hw": "HW3 + HW4",
-      "fsd": "HW4 has FSD v14.3.13. HW3 has FSD v14.3 Lite.",
-      "last": "2026-12-05",
-      "first": "2026-12-02",
-      "fleet": "Teslascope ~2.8%, last wave 05-Dec-26",
-      "note": "Continuing worldwide minor fixes rollout. Last wave 05-Dec-26. Seen in United States, Europe, Taiwan.",
-      "models": [
-        "MS",
-        "MX",
-        "M3",
-        "MY",
-        "CT"
-      ],
-      "seenByHw": {
-        "hw4": {
-          "last": "2026-12-05",
-          "countries": [
-            "US",
-            "TW",
-            "DE"
-          ],
-          "models": [
-            "MS",
-            "M3",
-            "MY"
-          ]
-        },
-        "hw3": {
-          "last": "2026-12-05",
-          "countries": [
-            "US",
-            "CH",
-            "GB"
-          ],
-          "models": [
-            "M3",
-            "MY"
-          ]
-        }
-      },
-      "seenIn": [
-        "US",
-        "CH",
-        "DE",
-        "TW",
-        "GB",
-        "FR",
-        "ES"
-      ],
-      "includes": [
-        "2026.44.3.1",
-        "2026.44.1"
-      ],
-      "released": "2026-12-02"
-    },
-    "2026.44.1": {
-      "hw": "HW3 + HW4",
-      "fsd": "HW4 has FSD v14.3.13. HW3 has FSD v14.3 Lite.",
-      "last": "2026-12-04",
-      "first": "2026-11-16",
-      "note": "Wide rollout. Last wave 04-Dec-26. Seen in North America, Europe and others.",
-      "models": [
-        "MS",
-        "MX",
-        "M3",
-        "MY",
-        "CT"
-      ],
-      "seenByHw": {
-        "hw4": {
-          "last": "2026-12-04",
-          "countries": [
-            "US",
-            "CA"
-          ],
-          "models": [
-            "MS",
-            "M3",
-            "MY",
-            "CT"
-          ]
-        },
-        "hw3": {
-          "last": "2026-12-04",
-          "countries": [
-            "US"
-          ],
-          "models": [
-            "M3",
-            "MY"
-          ]
-        }
-      },
-      "seenIn": [
-        "US",
-        "CA",
-        "GB",
-        "DE",
-        "FR",
         "AU",
         "NZ"
       ],
-      "released": "2026-11-16"
-    },
-    "2026.38.5.13": {
-      "hw": "HW4",
-      "fsd": "HW4 has FSD v14.3.13.",
-      "last": "2026-12-05",
-      "first": "2026-11-13",
-      "note": "North America FSD point continuing. Last wave 05-Dec-26. Seen in United States, Canada.",
-      "models": [
-        "MS",
-        "MX",
-        "M3",
-        "MY",
-        "CT"
-      ],
       "seenByHw": {
         "hw4": {
-          "last": "2026-12-05",
+          "last": "2026-11-01",
           "countries": [
-            "US",
-            "CA"
-          ],
-          "models": [
-            "MS",
-            "MX",
-            "M3",
-            "MY",
-            "CT"
-          ]
-        }
-      },
-      "seenIn": [
-        "US",
-        "CA"
-      ],
-      "released": "2026-11-13"
-    },
-    "2026.38.6": {
-      "hw": "HW3 + HW4",
-      "fsd": "",
-      "last": "2026-12-02",
-      "first": "2026-10-29",
-      "note": "Wide rollout including Australia New Zealand. Last wave 02-Dec-26. Seen in many countries.",
-      "models": [
-        "MS",
-        "MX",
-        "M3",
-        "MY"
-      ],
-      "seenByHw": {
-        "hw4": {
-          "last": "2026-11-30",
-          "countries": [
-            "US",
-            "AU"
-          ],
-          "models": [
-            "MS",
-            "M3",
-            "MY"
-          ]
-        },
-        "hw3": {
-          "last": "2026-11-30",
-          "countries": [
-            "US",
             "AU",
             "NZ"
           ],
           "models": [
-            "MS",
-            "M3",
-            "MY"
+            "MY",
+            "M3"
           ]
         }
-      },
+      }
+    },
+    "2026.2.3": {
+      "first": "2026-01-15",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.2.9": {
+      "first": "2026-02-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.8.5": {
+      "first": "2026-03-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-09-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-09-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.14.3": {
+      "first": "2026-04-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-09-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-09-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.17.5": {
+      "first": "2026-05-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-09-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-09-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.20": {
+      "first": "2026-05-15",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.20.6.11": {
+      "first": "2026-06-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.20.7.5": {
+      "first": "2026-06-15",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.21.6": {
+      "first": "2026-07-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.21.100": {
+      "first": "2026-07-15",
+      "hw": "HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.26.6.3": {
+      "first": "2026-08-01",
+      "hw": "HW3",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-01",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.26.6.5": {
+      "first": "2026-08-15",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.26.300.12": {
+      "first": "2026-09-01",
+      "hw": "HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.27.6": {
+      "first": "2026-09-08",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.9.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.27.11": {
+      "first": "2026-09-22",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.10.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.28.5": {
+      "first": "2026-09-17",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v14.3.9.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "AU"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "AU"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.32.3": {
+      "first": "2026-09-10",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "AU",
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-01",
+          "countries": [
+            "AU",
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.32.300": {
+      "first": "2026-10-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.33.5": {
+      "first": "2026-10-06",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.11.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.5.1": {
+      "first": "2026-10-13",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.12. HW3 has FSD v14.3 Lite.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.5.5": {
+      "first": "2026-10-21",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v14.3.12.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.5.6": {
+      "first": "2026-10-25",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v14.3.12.",
+      "last": "2026-12-06",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "fleet": "144 AU, 8 NZ",
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-06",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.5.11": {
+      "first": "2026-10-24",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.13. HW3 has FSD v14.3 Lite.",
+      "last": "2026-12-01",
+      "seenIn": [
+        "US",
+        "UA"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-01",
+          "countries": [
+            "US",
+            "UA"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.5.13": {
+      "first": "2026-11-13",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v14.3.13.",
+      "last": "2026-12-06",
+      "seenIn": [
+        "US",
+        "CA"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-06",
+          "countries": [
+            "US",
+            "CA"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.6": {
+      "first": "2026-10-29",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-12-02",
       "seenIn": [
         "US",
         "AU",
@@ -536,390 +877,275 @@
         "GB",
         "DE"
       ],
-      "released": "2026-10-29"
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-12-02",
+          "countries": [
+            "US",
+            "AU"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
     },
-    "2026.39.100": {
+    "2026.38.6.1": {
+      "first": "2026-10-30",
+      "hw": "HW3",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-12-06",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-12-06",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.6.6": {
+      "first": "2026-12-01",
       "hw": "HW4",
-      "fsd": "HW4 has FSD v14.2.2.7.",
+      "fsd": "No FSD found on this exact build",
       "last": "2026-12-01",
-      "first": "2026-11-11",
-      "note": "Europe HW4 continuing. Last wave 01-Dec-26. Seen in Netherlands and others.",
-      "models": [
-        "MS",
-        "M3",
-        "MY"
+      "seenIn": [
+        "US"
       ],
       "seenByHw": {
         "hw4": {
-          "last": "2026-11-30",
+          "last": "2026-12-01",
           "countries": [
-            "NL",
-            "DE"
+            "US"
           ],
           "models": [
-            "MS",
-            "M3",
-            "MY"
+            "MY",
+            "M3"
           ]
         }
-      },
+      }
+    },
+    "2026.38.6.11": {
+      "first": "2026-11-21",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v15.0.1.",
+      "last": "2026-12-05",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-05",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.6.12": {
+      "first": "2026-12-02",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v15.0.2.",
+      "last": "2026-12-06",
+      "seenIn": [
+        "US"
+      ],
+      "fleet": "~1%",
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-06",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.3.1": {
+      "first": "2026-10-08",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-01",
+          "countries": [
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.3.2": {
+      "first": "2026-10-23",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-01",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.39.6": {
+      "first": "2026-11-01",
+      "hw": "HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "EU"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "EU"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.39.100": {
+      "first": "2026-11-11",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v14.2.2.7.",
+      "last": "2026-12-01",
       "seenIn": [
         "NL",
         "DE",
         "FR"
       ],
-      "released": "2026-11-11"
-    },
-    "2026.45.3.1": {
-      "hw": "HW4",
-      "fsd": "",
-      "last": "2026-12-05",
-      "first": "2026-12-04",
-      "note": "New branch detected 04-Dec-26. Early. Seen in limited areas.",
-      "models": [
-        "MY"
-      ],
       "seenByHw": {
         "hw4": {
-          "last": "2026-12-05",
+          "last": "2026-12-01",
           "countries": [
-            "US"
+            "NL",
+            "DE"
           ],
           "models": [
-            "MY"
+            "MY",
+            "M3"
           ]
         }
-      },
-      "seenIn": [
-        "US"
-      ],
-      "released": "2026-12-04"
+      }
     },
-    "2026.44.2.1": {
+    "2026.44.1": {
+      "first": "2026-11-16",
       "hw": "HW3 + HW4",
-      "fsd": "",
-      "last": "2026-12-05",
-      "first": "2026-12-05",
-      "note": "Point release detected 05-Dec-26. Minor fixes. Service menu updates.",
-      "models": [
-        "MS",
-        "M3",
-        "MY"
-      ],
-      "seenByHw": {
-        "hw4": {
-          "last": "2026-12-05",
-          "countries": [
-            "US"
-          ],
-          "models": [
-            "MY"
-          ]
-        }
-      },
-      "seenIn": [
-        "US"
-      ],
-      "released": "2026-12-05"
-    },
-    "pad.0": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.1": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.2": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.3": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.4": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.5": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.6": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.7": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.8": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.9": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.10": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.11": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.12": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.13": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.14": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.15": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.16": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.17": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.18": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "pad.19": {
-      "note": "padding entry for size xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-      "hw": "HW4"
-    },
-    "2026.16.6": {
-      "hw": "HW4",
-      "fsd": "HW4 has FSD v14.3.3 Down Under.",
-      "first": "2026-06-19",
-      "last": "2026-06-19",
-      "seenIn": [
-        "AU",
-        "NZ"
-      ],
-      "seenByHw": {
-        "hw4": {
-          "last": "2026-06-19",
-          "countries": [
-            "AU",
-            "NZ"
-          ],
-          "models": [
-            "M3",
-            "MY"
-          ]
-        }
-      },
-      "note": "AU/NZ HW4 FSD v14.3.3 Down Under. Teslascope sample about 80 Australia and 4 New Zealand."
-    },
-    "2026.20.10": {
-      "hw": "HW4",
-      "fsd": "HW4 has FSD v14.3.5 Down Under.",
-      "first": "2026-07-28",
-      "last": "2026-07-28",
-      "seenIn": [
-        "AU",
-        "NZ"
-      ],
-      "seenByHw": {
-        "hw4": {
-          "last": "2026-07-28",
-          "countries": [
-            "AU",
-            "NZ"
-          ],
-          "models": [
-            "M3",
-            "MY"
-          ]
-        }
-      },
-      "note": "AU/NZ HW4 FSD v14.3.5 Down Under. Same driving stack as US+CA 2026.20.6.6."
-    },
-    "2026.28.5": {
-      "hw": "HW4",
-      "fsd": "HW4 has FSD v14.3.9 Down Under.",
-      "first": "2026-09-17",
-      "last": "2026-09-17",
-      "seenIn": [
-        "AU"
-      ],
-      "seenByHw": {
-        "hw4": {
-          "last": "2026-09-17",
-          "countries": [
-            "AU"
-          ],
-          "models": [
-            "M3",
-            "MY"
-          ]
-        }
-      },
-      "note": "AU HW4 FSD v14.3.9 Down Under. First seen in ANZ 17-Sep-26."
-    },
-    "2026.38.5.5": {
-      "hw": "HW4",
-      "fsd": "HW4 has FSD v14.3.12 Down Under.",
-      "first": "2026-10-21",
-      "last": "2026-12-02",
-      "seenIn": [
-        "AU",
-        "NZ"
-      ],
-      "seenByHw": {
-        "hw4": {
-          "last": "2026-12-02",
-          "countries": [
-            "AU",
-            "NZ"
-          ],
-          "models": [
-            "M3",
-            "MY"
-          ]
-        }
-      },
-      "note": "AU/NZ HW4 FSD v14.3.12 Down Under. First seen on an Australian car 21-Oct-26. Teslascope sample about 128 Australia and 8 New Zealand."
-    },
-    "2026.38.5.6": {
-      "hw": "HW4",
-      "fsd": "HW4 has FSD v14.3.12 Down Under.",
-      "first": "2026-10-25",
-      "last": "2026-12-06",
-      "seenIn": [
-        "AU",
-        "NZ"
-      ],
-      "seenByHw": {
-        "hw4": {
-          "last": "2026-12-06",
-          "countries": [
-            "AU",
-            "NZ"
-          ],
-          "models": [
-            "M3",
-            "MY"
-          ]
-        }
-      },
-      "note": "AU/NZ HW4 FSD v14.3.12. Same Down Under stack as 2026.38.5.5 plus security fixes. Teslascope sample about 144 Australia and 8 New Zealand."
-    },
-    "2026.32.3": {
-      "hw": "HW3 + HW4",
-      "fsd": "\u2014",
-      "first": "2026-09-10",
-      "last": "2026-09-10",
-      "seenIn": [
-        "AU"
-      ],
-      "seenByHw": {
-        "hw3": {
-          "last": "2026-09-10",
-          "countries": [
-            "AU"
-          ],
-          "models": [
-            "MY"
-          ]
-        }
-      },
-      "note": "Recall notice and wheel selection. First seen 10-Sep-26. Teslascope sample about 3 Australia."
-    },
-    "2026.38.3.1": {
-      "hw": "HW3 + HW4",
-      "fsd": "\u2014",
-      "first": "2026-10-08",
-      "last": "2026-10-08",
-      "seenIn": [
-        "NZ"
-      ],
-      "seenByHw": {
-        "hw3": {
-          "last": "2026-10-08",
-          "countries": [
-            "NZ"
-          ],
-          "models": [
-            "M3",
-            "MY"
-          ]
-        }
-      },
-      "note": "Emergency Drive Away, Halloween Mode, Set Arrival Energy. First seen 08-Oct-26. Teslascope sample is New Zealand."
-    },
-    "2026.38.3.2": {
-      "hw": "HW3 + HW4",
-      "fsd": "\u2014",
-      "first": "2026-10-23",
-      "last": "2026-10-23",
-      "seenIn": [
-        "AU",
-        "NZ"
-      ],
-      "seenByHw": {
-        "hw3": {
-          "last": "2026-10-23",
-          "countries": [
-            "AU",
-            "NZ"
-          ],
-          "models": [
-            "M3",
-            "MY"
-          ]
-        }
-      },
-      "note": "Security improvements. First seen 23-Oct-26. Teslascope sample about 1 Australia and 2 New Zealand."
-    },
-    "2026.38.6.1": {
-      "hw": "HW3",
-      "fsd": "\u2014",
-      "first": "2026-10-30",
-      "last": "2026-12-06",
-      "seenIn": [
-        "AU",
-        "NZ"
-      ],
-      "seenByHw": {
-        "hw3": {
-          "last": "2026-12-06",
-          "countries": [
-            "AU",
-            "NZ"
-          ],
-          "models": [
-            "M3",
-            "MY"
-          ]
-        }
-      },
-      "note": "Minor fixes. Current AU/NZ HW3 build. First seen 30-Oct-26. Teslascope sample about 129 Australia and 8 New Zealand. Not seen on HW4."
-    },
-    "2026.44.3.1": {
-      "hw": "HW3 + HW4",
-      "fsd": "\u2014",
-      "first": "2026-11-27",
-      "last": "2026-12-05",
+      "fsd": "HW4 has FSD v14.3.13. HW3 has FSD v14.3 Lite.",
+      "last": "2026-12-04",
       "seenIn": [
         "US",
         "CA",
         "GB",
+        "DE",
+        "FR",
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-04",
+          "countries": [
+            "US",
+            "CA"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.44.2": {
+      "first": "2026-11-23",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-23",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-23",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.44.2.1": {
+      "first": "2026-12-05",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-12-05",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-12-05",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.44.3.1": {
+      "first": "2026-11-26",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-12-05",
+      "seenIn": [
+        "US",
+        "EU",
+        "TW",
         "TH"
       ],
       "seenByHw": {
@@ -927,52 +1153,64 @@
           "last": "2026-12-05",
           "countries": [
             "US",
+            "EU"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.44.3.2": {
+      "first": "2026-12-02",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.13. HW3 has FSD v14.3 Lite.",
+      "last": "2026-12-06",
+      "seenIn": [
+        "US",
+        "CA",
+        "GB",
+        "DE",
+        "TW",
+        "FR",
+        "ES"
+      ],
+      "fleet": "~4%",
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-06",
+          "countries": [
+            "US",
             "CA"
           ],
           "models": [
-            "M3",
-            "MY"
+            "MY",
+            "M3"
           ]
         }
-      },
-      "note": "Minor fixes. First seen 27-Nov-26. Teslascope lists North America, Europe, Taiwan and Thailand. Not in the AU/NZ sample, though a saved car has it."
-    }
-  },
-  "leafState": {
-    "2026.38.6.12": {
-      "metaChecked": "2026-12-06",
-      "created": "2026-12-02"
-    },
-    "2026.44.3.2": {
-      "metaChecked": "2026-12-06",
-      "created": "2026-12-02"
-    },
-    "2026.44.1": {
-      "metaChecked": "2026-12-06",
-      "created": "2026-11-16"
-    },
-    "2026.38.5.13": {
-      "metaChecked": "2026-12-06",
-      "created": "2026-11-13"
-    },
-    "2026.38.6": {
-      "metaChecked": "2026-12-06",
-      "created": "2026-10-29"
-    },
-    "2026.39.100": {
-      "metaChecked": "2026-12-06",
-      "created": "2026-11-11"
+      }
     },
     "2026.45.3.1": {
-      "metaChecked": "2026-12-06",
-      "created": "2026-12-04"
-    },
-    "2026.44.2.1": {
-      "metaChecked": "2026-12-06",
-      "created": "2026-12-05"
+      "first": "2026-12-04",
+      "hw": "HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-12-05",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-05",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
     }
-  },
-  "nextMap": {},
-  "hops": [],
-  "snapshot": "2026-12-06"
+  }
 }
