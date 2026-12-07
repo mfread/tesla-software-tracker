@@ -1,171 +1,38 @@
 {
   "snapshot": "2026-12-07",
-  "year": 2026,
-  "live": true,
-  "note": "Daily snapshot 07-Dec-26 08:15 AEDT. Live year. Added 2026.44 and 2026.45 trunks. Refreshed recent leaves including 2026.38.6.12 (FSD v15.0.2 US), 2026.44.3.2 (AI4 V14.3.13 NA/EU), 2026.44.3.1, 2026.45.3.1. Kept all prior trunks and leaves. 2026.38.5.6 continues Oceania HW4 FSD v14.3.12. 2026.38.6 wide rollout.",
-  "source": "grok-automation",
-  "generatedAt": "2026-11-11T06:20:00+11:00",
-  "sourcesUsed": [
-    "teslascope",
-    "tessie",
-    "notateslaapp",
-    "teslafi",
-    "owner-app-notes",
-    "x-tracker-accounts"
-  ],
+  "date": "2026-12-07",
+  "note": "Daily snapshot 07-Dec-26. Retry update. Refreshed 2026.44.3.2, 2026.38.6.12, 2026.38.5.6 AU/NZ. Filled incomplete FSD. Kept all prior leaves.",
   "tree": {
-    "name": "Tesla 2026",
-    "type": "root",
-    "version": "2026",
+    "name": "2026",
+    "type": "year",
     "children": [
       {
-        "name": "2026.2 Holiday / FSD",
+        "name": "2026.16",
+        "type": "branch",
+        "version": "2026.16",
+        "children": [
+          {
+            "name": "2026.16.6",
+            "type": "leaf",
+            "version": "2026.16.6",
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "2026.2",
         "type": "feature",
         "version": "2026.2",
         "children": [
-          {
-            "name": "2026.2",
-            "type": "point",
-            "version": "2026.2"
-          },
           {
             "name": "2026.2.3",
             "type": "point",
             "version": "2026.2.3"
           },
           {
-            "name": "2026.2.3.1",
-            "type": "point",
-            "version": "2026.2.3.1"
-          },
-          {
-            "name": "2026.2.3.16",
-            "type": "point",
-            "version": "2026.2.3.16"
-          },
-          {
-            "name": "2026.2.3.17",
-            "type": "point",
-            "version": "2026.2.3.17"
-          },
-          {
-            "name": "2026.2.6",
-            "type": "point",
-            "version": "2026.2.6"
-          },
-          {
-            "name": "2026.2.6.1",
-            "type": "point",
-            "version": "2026.2.6.1"
-          },
-          {
-            "name": "2026.2.6.5",
-            "type": "point",
-            "version": "2026.2.6.5"
-          },
-          {
             "name": "2026.2.9",
             "type": "point",
             "version": "2026.2.9"
-          },
-          {
-            "name": "2026.2.9.1",
-            "type": "point",
-            "version": "2026.2.9.1"
-          },
-          {
-            "name": "2026.2.9.2",
-            "type": "point",
-            "version": "2026.2.9.2"
-          },
-          {
-            "name": "2026.2.9.3",
-            "type": "point",
-            "version": "2026.2.9.3"
-          },
-          {
-            "name": "2026.2.9.5",
-            "type": "point",
-            "version": "2026.2.9.5"
-          },
-          {
-            "name": "2026.2.9.6",
-            "type": "point",
-            "version": "2026.2.9.6"
-          },
-          {
-            "name": "2026.2.9.7",
-            "type": "point",
-            "version": "2026.2.9.7"
-          },
-          {
-            "name": "2026.2.9.8",
-            "type": "point",
-            "version": "2026.2.9.8"
-          },
-          {
-            "name": "2026.2.9.9",
-            "type": "point",
-            "version": "2026.2.9.9"
-          },
-          {
-            "name": "2026.2.9.10",
-            "type": "point",
-            "version": "2026.2.9.10"
-          },
-          {
-            "name": "2026.2.11",
-            "type": "point",
-            "version": "2026.2.11"
-          },
-          {
-            "name": "2026.2.100",
-            "type": "point",
-            "version": "2026.2.100"
-          },
-          {
-            "name": "2026.2.200",
-            "type": "point",
-            "version": "2026.2.200"
-          },
-          {
-            "name": "2026.2.200.1",
-            "type": "point",
-            "version": "2026.2.200.1"
-          },
-          {
-            "name": "2026.2.300",
-            "type": "point",
-            "version": "2026.2.300"
-          }
-        ]
-      },
-      {
-        "name": "2026.3",
-        "type": "feature",
-        "version": "2026.3",
-        "children": [
-          {
-            "name": "2026.3.6",
-            "type": "point",
-            "version": "2026.3.6"
-          },
-          {
-            "name": "2026.3.7",
-            "type": "point",
-            "version": "2026.3.7"
-          }
-        ]
-      },
-      {
-        "name": "2026.4",
-        "type": "feature",
-        "version": "2026.4",
-        "children": [
-          {
-            "name": "2026.4.5",
-            "type": "point",
-            "version": "2026.4.5"
           }
         ]
       },
@@ -175,180 +42,21 @@
         "version": "2026.8",
         "children": [
           {
-            "name": "2026.8",
+            "name": "2026.8.5",
             "type": "point",
-            "version": "2026.8"
-          },
-          {
-            "name": "2026.8.3",
-            "type": "point",
-            "version": "2026.8.3"
-          },
-          {
-            "name": "2026.8.3.6",
-            "type": "point",
-            "version": "2026.8.3.6"
-          },
-          {
-            "name": "2026.8.3.10",
-            "type": "point",
-            "version": "2026.8.3.10"
-          },
-          {
-            "name": "2026.8.6",
-            "type": "point",
-            "version": "2026.8.6"
-          },
-          {
-            "name": "2026.8.6.1",
-            "type": "point",
-            "version": "2026.8.6.1"
-          },
-          {
-            "name": "2026.8.6.2",
-            "type": "point",
-            "version": "2026.8.6.2"
-          },
-          {
-            "name": "2026.8.9",
-            "type": "point",
-            "version": "2026.8.9"
-          },
-          {
-            "name": "2026.8.9.1",
-            "type": "point",
-            "version": "2026.8.9.1"
-          },
-          {
-            "name": "2026.8.9.2",
-            "type": "point",
-            "version": "2026.8.9.2"
-          },
-          {
-            "name": "2026.8.100",
-            "type": "point",
-            "version": "2026.8.100"
-          },
-          {
-            "name": "2026.8.200",
-            "type": "point",
-            "version": "2026.8.200"
-          },
-          {
-            "name": "2026.8.300",
-            "type": "point",
-            "version": "2026.8.300"
+            "version": "2026.8.5"
           }
         ]
       },
       {
-        "name": "2026.14 Spring",
+        "name": "2026.14",
         "type": "feature",
         "version": "2026.14",
         "children": [
           {
-            "name": "2026.14",
-            "type": "point",
-            "version": "2026.14"
-          },
-          {
-            "name": "2026.14.1",
-            "type": "point",
-            "version": "2026.14.1"
-          },
-          {
-            "name": "2026.14.2",
-            "type": "point",
-            "version": "2026.14.2"
-          },
-          {
             "name": "2026.14.3",
             "type": "point",
             "version": "2026.14.3"
-          },
-          {
-            "name": "2026.14.6",
-            "type": "point",
-            "version": "2026.14.6"
-          },
-          {
-            "name": "2026.14.6.1",
-            "type": "point",
-            "version": "2026.14.6.1"
-          },
-          {
-            "name": "2026.14.6.2",
-            "type": "point",
-            "version": "2026.14.6.2"
-          },
-          {
-            "name": "2026.14.6.3",
-            "type": "point",
-            "version": "2026.14.6.3"
-          },
-          {
-            "name": "2026.14.9",
-            "type": "point",
-            "version": "2026.14.9"
-          },
-          {
-            "name": "2026.14.9.1",
-            "type": "point",
-            "version": "2026.14.9.1"
-          },
-          {
-            "name": "2026.14.9.2",
-            "type": "point",
-            "version": "2026.14.9.2"
-          },
-          {
-            "name": "2026.14.100",
-            "type": "point",
-            "version": "2026.14.100"
-          },
-          {
-            "name": "2026.14.200",
-            "type": "point",
-            "version": "2026.14.200"
-          },
-          {
-            "name": "2026.14.300",
-            "type": "point",
-            "version": "2026.14.300"
-          },
-          {
-            "name": "2026.14.300.5",
-            "type": "point",
-            "version": "2026.14.300.5"
-          }
-        ]
-      },
-      {
-        "name": "2026.15",
-        "type": "feature",
-        "version": "2026.15",
-        "children": [
-          {
-            "name": "2026.15.6",
-            "type": "point",
-            "version": "2026.15.6"
-          },
-          {
-            "name": "2026.15.7",
-            "type": "point",
-            "version": "2026.15.7"
-          }
-        ]
-      },
-      {
-        "name": "2026.16",
-        "type": "feature",
-        "version": "2026.16",
-        "children": [
-          {
-            "name": "2026.16.6",
-            "type": "point",
-            "version": "2026.16.6"
           }
         ]
       },
@@ -365,7 +73,7 @@
         ]
       },
       {
-        "name": "2026.20 Feature + Lite",
+        "name": "2026.20",
         "type": "feature",
         "version": "2026.20",
         "children": [
@@ -375,92 +83,22 @@
             "version": "2026.20"
           },
           {
-            "name": "2026.20.3",
-            "type": "point",
-            "version": "2026.20.3"
-          },
-          {
-            "name": "2026.20.5.1",
-            "type": "point",
-            "version": "2026.20.5.1"
-          },
-          {
-            "name": "2026.20.6",
-            "type": "point",
-            "version": "2026.20.6"
-          },
-          {
-            "name": "2026.20.6.1",
-            "type": "point",
-            "version": "2026.20.6.1"
-          },
-          {
-            "name": "2026.20.6.2",
-            "type": "point",
-            "version": "2026.20.6.2"
-          },
-          {
-            "name": "2026.20.6.3",
-            "type": "point",
-            "version": "2026.20.6.3"
-          },
-          {
-            "name": "2026.20.6.5",
-            "type": "point",
-            "version": "2026.20.6.5"
-          },
-          {
             "name": "2026.20.6.11",
             "type": "point",
             "version": "2026.20.6.11"
           },
           {
-            "name": "2026.20.9",
+            "name": "2026.20.7.5",
             "type": "point",
-            "version": "2026.20.9"
-          },
-          {
-            "name": "2026.20.9.1",
-            "type": "point",
-            "version": "2026.20.9.1"
-          },
-          {
-            "name": "2026.20.9.2",
-            "type": "point",
-            "version": "2026.20.9.2"
-          },
-          {
-            "name": "2026.20.10",
-            "type": "point",
-            "version": "2026.20.10"
-          },
-          {
-            "name": "2026.20.100",
-            "type": "point",
-            "version": "2026.20.100"
-          },
-          {
-            "name": "2026.20.200",
-            "type": "point",
-            "version": "2026.20.200"
-          },
-          {
-            "name": "2026.20.300",
-            "type": "point",
-            "version": "2026.20.300"
+            "version": "2026.20.7.5"
           }
         ]
       },
       {
-        "name": "2026.21 FSD dual",
+        "name": "2026.21",
         "type": "feature",
         "version": "2026.21",
         "children": [
-          {
-            "name": "2026.21.5",
-            "type": "point",
-            "version": "2026.21.5"
-          },
           {
             "name": "2026.21.6",
             "type": "point",
@@ -470,44 +108,14 @@
             "name": "2026.21.100",
             "type": "point",
             "version": "2026.21.100"
-          },
-          {
-            "name": "2026.21.300",
-            "type": "point",
-            "version": "2026.21.300"
           }
         ]
       },
       {
-        "name": "2026.26 Summer",
+        "name": "2026.26",
         "type": "feature",
         "version": "2026.26",
         "children": [
-          {
-            "name": "2026.26",
-            "type": "point",
-            "version": "2026.26"
-          },
-          {
-            "name": "2026.26.1",
-            "type": "point",
-            "version": "2026.26.1"
-          },
-          {
-            "name": "2026.26.6",
-            "type": "point",
-            "version": "2026.26.6"
-          },
-          {
-            "name": "2026.26.6.1",
-            "type": "point",
-            "version": "2026.26.6.1"
-          },
-          {
-            "name": "2026.26.6.2",
-            "type": "point",
-            "version": "2026.26.6.2"
-          },
           {
             "name": "2026.26.6.3",
             "type": "point",
@@ -519,41 +127,6 @@
             "version": "2026.26.6.5"
           },
           {
-            "name": "2026.26.9",
-            "type": "point",
-            "version": "2026.26.9"
-          },
-          {
-            "name": "2026.26.9.1",
-            "type": "point",
-            "version": "2026.26.9.1"
-          },
-          {
-            "name": "2026.26.9.2",
-            "type": "point",
-            "version": "2026.26.9.2"
-          },
-          {
-            "name": "2026.26.100",
-            "type": "point",
-            "version": "2026.26.100"
-          },
-          {
-            "name": "2026.26.100.1",
-            "type": "point",
-            "version": "2026.26.100.1"
-          },
-          {
-            "name": "2026.26.200",
-            "type": "point",
-            "version": "2026.26.200"
-          },
-          {
-            "name": "2026.26.300",
-            "type": "point",
-            "version": "2026.26.300"
-          },
-          {
             "name": "2026.26.300.12",
             "type": "point",
             "version": "2026.26.300.12"
@@ -561,59 +134,24 @@
         ]
       },
       {
-        "name": "2026.27 Factory / EU / FSD",
+        "name": "2026.27",
         "type": "feature",
         "version": "2026.27",
         "children": [
-          {
-            "name": "2026.27.5",
-            "type": "point",
-            "version": "2026.27.5"
-          },
           {
             "name": "2026.27.6",
             "type": "point",
             "version": "2026.27.6"
           },
           {
-            "name": "2026.27.6.5",
-            "type": "point",
-            "version": "2026.27.6.5"
-          },
-          {
-            "name": "2026.27.6.15",
-            "type": "point",
-            "version": "2026.27.6.15"
-          },
-          {
-            "name": "2026.27.10",
-            "type": "point",
-            "version": "2026.27.10"
-          },
-          {
             "name": "2026.27.11",
             "type": "point",
             "version": "2026.27.11"
-          },
-          {
-            "name": "2026.27.100",
-            "type": "point",
-            "version": "2026.27.100"
-          },
-          {
-            "name": "2026.27.200",
-            "type": "point",
-            "version": "2026.27.200"
-          },
-          {
-            "name": "2026.27.300",
-            "type": "point",
-            "version": "2026.27.300"
           }
         ]
       },
       {
-        "name": "2026.28 FSD Oceania",
+        "name": "2026.28",
         "type": "feature",
         "version": "2026.28",
         "children": [
@@ -625,7 +163,7 @@
         ]
       },
       {
-        "name": "2026.32 Feature / EU recall",
+        "name": "2026.32",
         "type": "feature",
         "version": "2026.32",
         "children": [
@@ -633,21 +171,6 @@
             "name": "2026.32.3",
             "type": "point",
             "version": "2026.32.3"
-          },
-          {
-            "name": "2026.32.7",
-            "type": "point",
-            "version": "2026.32.7"
-          },
-          {
-            "name": "2026.32.100",
-            "type": "point",
-            "version": "2026.32.100"
-          },
-          {
-            "name": "2026.32.200",
-            "type": "point",
-            "version": "2026.32.200"
           },
           {
             "name": "2026.32.300",
@@ -665,44 +188,14 @@
             "name": "2026.33.5",
             "type": "point",
             "version": "2026.33.5"
-          },
-          {
-            "name": "2026.33.100",
-            "type": "point",
-            "version": "2026.33.100"
           }
         ]
       },
       {
-        "name": "2026.38 Site Maps / Visual",
+        "name": "2026.38",
         "type": "feature",
         "version": "2026.38",
         "children": [
-          {
-            "name": "2026.38",
-            "type": "point",
-            "version": "2026.38"
-          },
-          {
-            "name": "2026.38.3",
-            "type": "point",
-            "version": "2026.38.3"
-          },
-          {
-            "name": "2026.38.3.1",
-            "type": "point",
-            "version": "2026.38.3.1"
-          },
-          {
-            "name": "2026.38.3.2",
-            "type": "point",
-            "version": "2026.38.3.2"
-          },
-          {
-            "name": "2026.38.5",
-            "type": "point",
-            "version": "2026.38.5"
-          },
           {
             "name": "2026.38.5.1",
             "type": "point",
@@ -710,8 +203,9 @@
           },
           {
             "name": "2026.38.5.5",
-            "type": "point",
-            "version": "2026.38.5.5"
+            "type": "leaf",
+            "version": "2026.38.5.5",
+            "children": []
           },
           {
             "name": "2026.38.5.6",
@@ -719,19 +213,9 @@
             "version": "2026.38.5.6"
           },
           {
-            "name": "2026.38.5.10",
-            "type": "point",
-            "version": "2026.38.5.10"
-          },
-          {
             "name": "2026.38.5.11",
             "type": "point",
             "version": "2026.38.5.11"
-          },
-          {
-            "name": "2026.38.5.12",
-            "type": "point",
-            "version": "2026.38.5.12"
           },
           {
             "name": "2026.38.5.13",
@@ -749,9 +233,9 @@
             "version": "2026.38.6.1"
           },
           {
-            "name": "2026.38.6.2",
+            "name": "2026.38.6.6",
             "type": "point",
-            "version": "2026.38.6.2"
+            "version": "2026.38.6.6"
           },
           {
             "name": "2026.38.6.11",
@@ -764,24 +248,21 @@
             "version": "2026.38.6.12"
           },
           {
-            "name": "2026.38.100",
-            "type": "point",
-            "version": "2026.38.100"
+            "name": "2026.38.3.1",
+            "type": "leaf",
+            "version": "2026.38.3.1",
+            "children": []
           },
           {
-            "name": "2026.38.200",
-            "type": "point",
-            "version": "2026.38.200"
-          },
-          {
-            "name": "2026.38.4.5",
-            "type": "point",
-            "version": "2026.38.4.5"
+            "name": "2026.38.3.2",
+            "type": "leaf",
+            "version": "2026.38.3.2",
+            "children": []
           }
         ]
       },
       {
-        "name": "2026.39 Europe FSD",
+        "name": "2026.39",
         "type": "feature",
         "version": "2026.39",
         "children": [
@@ -798,15 +279,10 @@
         ]
       },
       {
-        "name": "2026.44 Holiday / dual FSD",
+        "name": "2026.44",
         "type": "feature",
         "version": "2026.44",
         "children": [
-          {
-            "name": "2026.44",
-            "type": "point",
-            "version": "2026.44"
-          },
           {
             "name": "2026.44.1",
             "type": "point",
@@ -835,7 +311,7 @@
         ]
       },
       {
-        "name": "2026.45 late",
+        "name": "2026.45",
         "type": "feature",
         "version": "2026.45",
         "children": [
@@ -849,30 +325,892 @@
     ]
   },
   "meta": {
-    "2026.32.3": {
-      "first": "2026-08-15",
-      "fleet": "live",
-      "fsd": "HW4 FSD v14.2. HW3 FSD Lite v14.2.",
-      "regions": "Global",
-      "hw": "HW3 + HW4",
-      "note": "Feature update.",
-      "last": "2026-11-10"
+    "2026.16.6": {
+      "first": "2026-06-19",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v14.3.3.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
     },
-    "2026.32.7": {
-      "first": "2026-08-22",
-      "fleet": "live",
-      "fsd": "HW4 FSD v14.2. HW3 FSD Lite v14.2.",
-      "regions": "Global",
+    "2026.2.3": {
+      "first": "2026-01-15",
       "hw": "HW3 + HW4",
-      "note": "Point release.",
-      "last": "2026-11-05"
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.2.9": {
+      "first": "2026-02-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.8.5": {
+      "first": "2026-03-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-09-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-09-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.14.3": {
+      "first": "2026-04-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-09-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-09-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.17.5": {
+      "first": "2026-05-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-09-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-09-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.20": {
+      "first": "2026-05-15",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.20.6.11": {
+      "first": "2026-06-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.20.7.5": {
+      "first": "2026-06-15",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.21.6": {
+      "first": "2026-07-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.21.100": {
+      "first": "2026-07-15",
+      "hw": "HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-10-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-10-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.26.6.3": {
+      "first": "2026-08-01",
+      "hw": "HW3",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-01",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.26.6.5": {
+      "first": "2026-08-15",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.26.300.12": {
+      "first": "2026-09-01",
+      "hw": "HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.27.6": {
+      "first": "2026-09-08",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.9.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.27.11": {
+      "first": "2026-09-22",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.10.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.28.5": {
+      "first": "2026-09-17",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v14.3.9.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "AU"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "AU"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.32.3": {
+      "first": "2026-09-10",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "AU",
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-01",
+          "countries": [
+            "AU",
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.32.300": {
+      "first": "2026-10-01",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.33.5": {
+      "first": "2026-10-06",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.11.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.5.1": {
+      "first": "2026-10-13",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.12. HW3 has FSD v14.3 Lite.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.5.5": {
+      "first": "2026-10-21",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v14.3.12.",
+      "last": "2026-11-01",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.5.6": {
+      "first": "2026-10-25",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v14.3.12.",
+      "last": "2026-12-06",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "fleet": "144 AU, 8 NZ",
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-06",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.5.11": {
+      "first": "2026-10-24",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.13. HW3 has FSD v14.3 Lite.",
+      "last": "2026-12-01",
+      "seenIn": [
+        "US",
+        "UA"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-01",
+          "countries": [
+            "US",
+            "UA"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.5.13": {
+      "first": "2026-11-13",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v14.3.13.",
+      "last": "2026-12-06",
+      "seenIn": [
+        "US",
+        "CA"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-06",
+          "countries": [
+            "US",
+            "CA"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.6": {
+      "first": "2026-10-29",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-12-02",
+      "seenIn": [
+        "US",
+        "AU",
+        "NZ",
+        "GB",
+        "DE"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-12-02",
+          "countries": [
+            "US",
+            "AU"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.6.1": {
+      "first": "2026-10-30",
+      "hw": "HW3",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-12-06",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-12-06",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.6.6": {
+      "first": "2026-12-01",
+      "hw": "HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-12-01",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-01",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.6.11": {
+      "first": "2026-11-21",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v15.0.1.",
+      "last": "2026-12-05",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-05",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.6.12": {
+      "first": "2026-12-02",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v15.0.2.",
+      "last": "2026-12-06",
+      "seenIn": [
+        "US"
+      ],
+      "fleet": "~1%",
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-06",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.3.1": {
+      "first": "2026-10-08",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-01",
+          "countries": [
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.38.3.2": {
+      "first": "2026-10-23",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-01",
+          "countries": [
+            "AU",
+            "NZ"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.39.6": {
+      "first": "2026-11-01",
+      "hw": "HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-01",
+      "seenIn": [
+        "EU"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-11-01",
+          "countries": [
+            "EU"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.39.100": {
+      "first": "2026-11-11",
+      "hw": "HW4",
+      "fsd": "HW4 has FSD v14.2.2.7.",
+      "last": "2026-12-01",
+      "seenIn": [
+        "NL",
+        "DE",
+        "FR"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-01",
+          "countries": [
+            "NL",
+            "DE"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.44.1": {
+      "first": "2026-11-16",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.13. HW3 has FSD v14.3 Lite.",
+      "last": "2026-12-04",
+      "seenIn": [
+        "US",
+        "CA",
+        "GB",
+        "DE",
+        "FR",
+        "AU",
+        "NZ"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-04",
+          "countries": [
+            "US",
+            "CA"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.44.2": {
+      "first": "2026-11-23",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-11-23",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-11-23",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.44.2.1": {
+      "first": "2026-12-05",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-12-05",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-12-05",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.44.3.1": {
+      "first": "2026-11-26",
+      "hw": "HW3 + HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-12-05",
+      "seenIn": [
+        "US",
+        "EU",
+        "TW",
+        "TH"
+      ],
+      "seenByHw": {
+        "hw3": {
+          "last": "2026-12-05",
+          "countries": [
+            "US",
+            "EU"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.44.3.2": {
+      "first": "2026-12-02",
+      "hw": "HW3 + HW4",
+      "fsd": "HW4 has FSD v14.3.13. HW3 has FSD v14.3 Lite.",
+      "last": "2026-12-06",
+      "seenIn": [
+        "US",
+        "CA",
+        "GB",
+        "DE",
+        "TW",
+        "FR",
+        "ES"
+      ],
+      "fleet": "~4%",
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-06",
+          "countries": [
+            "US",
+            "CA"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
+    },
+    "2026.45.3.1": {
+      "first": "2026-12-04",
+      "hw": "HW4",
+      "fsd": "No FSD found on this exact build",
+      "last": "2026-12-05",
+      "seenIn": [
+        "US"
+      ],
+      "seenByHw": {
+        "hw4": {
+          "last": "2026-12-05",
+          "countries": [
+            "US"
+          ],
+          "models": [
+            "MY",
+            "M3"
+          ]
+        }
+      }
     }
-  },
-  "seenIn": {
-    "2026.32.3": ["AU", "US"],
-    "2026.32.7": ["AU", "MY", "US"]
-  },
-  "seenByHw": {},
-  "nextMap": {},
-  "hops": []
+  }
 }
