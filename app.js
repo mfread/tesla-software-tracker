@@ -1,4 +1,4 @@
-const APP_VERSION = "5.22";
+const APP_VERSION = "5.23";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -846,11 +846,14 @@ const APP_VERSION = "5.22";
         }
         return av < bv ? -tableSort.dir : av > bv ? tableSort.dir : 0;
       });
-      const hist = historyVersions();
-      const current = getActiveCar() && getActiveCar().current;
+      const car = getActiveCar();
+      const hwFilter = document.getElementById("f-hw").value;
+      const carHwMatches = !hwFilter || (car && String(car.hw || "") === hwFilter);
+      const hist = carHwMatches ? historyVersions() : [];
+      const current = carHwMatches && car ? car.current : "";
       const grey = document.getElementById("grey-unrelated").checked;
       const onlyCar = document.getElementById("show-only-path").checked;
-      const nextVer = predictedNextVersion(getActiveCar());
+      const nextVer = carHwMatches ? predictedNextVersion(car) : "";
       if (onlyCar) {
         rows = rows.filter(r => {
           const exact = hist.some(v => normVer(v) === normVer(r.version));
@@ -868,7 +871,6 @@ const APP_VERSION = "5.22";
         const tags = parseHw(r.hw);
         const cls = [isCur ? "current" : "", exact && !isCur ? "history" : "", isNext ? "next" : "", !onlyCar && grey && !exact && !isNext ? "greyed" : ""].filter(Boolean).join(" ");
         const badge = isCur ? `<span class="pill now">NOW</span>` : (isNext ? `<span class="pill next">NEXT</span>` : (idx >= 0 ? `<span class="pill hist">#${idx + 1}</span>` : ""));
-        const hwFilter = document.getElementById("f-hw").value;
         const show3 = tags.hw3 && hwFilter !== "4";
         const show4 = tags.hw4 && hwFilter !== "3";
         const hwHtml = (show3 ? `<span class="hw-mini hw3">HW3</span>` : "") + (show4 ? `<span class="hw-mini hw4">HW4</span>` : "") || "—";
