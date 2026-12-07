@@ -1,4 +1,4 @@
-const APP_VERSION = "5.21";
+const APP_VERSION = "5.22";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -592,7 +592,19 @@ const APP_VERSION = "5.21";
         const key = onlyHw === "4" ? "hw4" : "hw3";
         const label = onlyHw === "4" ? "HW4" : "HW3";
         const p = pack(key);
-        return phrase(label, p.d, p.cc, p.models) || "—";
+        const line = phrase(label, p.d, p.cc, p.models);
+        const carBits = [];
+        (cars || []).forEach(car => {
+          if (!carHasVersion(car, version)) return;
+          if (String(car.hw || "") !== onlyHw) return;
+          const cc = carCountry(car);
+          const model = modelLabel(car.model).replace("Model ", "M") || "car";
+          if (cc) carBits.push(cc + " on " + model + " (from a saved car)");
+        });
+        if (line && carBits.length) return line + "<br>" + label + " also on a saved car in " + carBits.join(", ");
+        if (line) return line;
+        if (carBits.length) return label + " on a saved car in " + carBits.join(", ") + " — not in tracker samples";
+        return "—";
       }
       if (!lines.length) return "Seen in — (no country samples in this snapshot or saved cars)";
       return lines.join("<br>");
@@ -776,6 +788,17 @@ const APP_VERSION = "5.21";
       if (keep && [...sel.options].some(o => o.value === keep)) sel.value = keep;
     }
 
+    function carHasVersion(car, version) {
+      return versionsMatch(car.current, version);
+    }
+
+    function carMatchesFilter(car, version, cc, hw) {
+      if (!carHasVersion(car, version)) return false;
+      if (cc && carCountry(car) !== cc) return false;
+      if (hw && String(car.hw || "") !== hw) return false;
+      return true;
+    }
+
     function applyTableFilters(rows) {
       const hw = document.getElementById("f-hw").value;
       const verQ = (document.getElementById("f-ver").value || "").trim().toLowerCase();
@@ -784,16 +807,17 @@ const APP_VERSION = "5.21";
       const fsd = document.getElementById("f-fsd").value;
       return rows.filter(r => {
         const tags = parseHw(r.hw);
-        if (hw === "3" && !tags.hw3) return false;
-        if (hw === "4" && !tags.hw4) return false;
+        const fromCar = (cars || []).some(car => carMatchesFilter(car, r.version, cc, hw));
+        if (hw === "3" && !tags.hw3 && !fromCar) return false;
+        if (hw === "4" && !tags.hw4 && !fromCar) return false;
         if (verQ && !(r.version + " " + r.trunk).toLowerCase().includes(verQ)) return false;
         const seenText = seenLines(r.version);
         const seenList = seenCodes(r.version);
         if (cc) {
           // Match only what the Seen in column actually prints.
           const shown = (seenText.match(/\b[A-Z]{2}\b/g) || []);
-          if (!shown.includes(cc)) return false;
-        } else if (seen === "yes" && !seenList.length) return false;
+          if (!shown.includes(cc) && !fromCar) return false;
+        } else if (seen === "yes" && !seenList.length && !fromCar) return false;
         const fsdOnly = (r.fsd || "").toLowerCase();
         const none = !fsdOnly || fsdOnly === "—" || /^none/.test(fsdOnly) || /no new fsd|no lite|no fsd/.test(fsdOnly);
         const has = (re) => re.test(fsdOnly);
