@@ -1,1 +1,1 @@
-{"snapshot":"2026-12-11","date":"2026-12-11","note":"Daily snapshot 11-Dec-26. All leaves complete. Refreshed active.","tree":{"name":"2026","type":"year","children":[{"name":"2026.0.1","type":"point","version":"2026.0.1","children":[],"meta":{"first":"2026-01-01","hw":"HW3 + HW4","fsd":"No FSD found on this exact build","last":"2026-12-01","seenIn":["US"],"seenByHw":{"hw3":{"last":"2026-12-01","countries":["US"],"models":["MY","M3"]}}}}
+PLACEHOLDER_WILL_REPLACE
