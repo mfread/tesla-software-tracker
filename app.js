@@ -1,4 +1,4 @@
-const APP_VERSION = "5.24";
+const APP_VERSION = "5.25";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -416,23 +416,42 @@ const APP_VERSION = "5.24";
       return t.replace(/\s{2,}/g, " ").replace(/\(\s*,/g, "(").replace(/,\s*\)/g, ")").trim();
     }
 
-    function fsdForFilter(hw, fsd, onlyHw, version, cc) {
+    function fsdForFilter(hw, fsd, onlyHw) {
       const text = fsdFromHw(hw, fsd);
-      const none = !text || text === "—" || /no fsd/i.test(text);
-      if (cc && version && !none) {
-        const countries = onlyHw
-          ? ((metaFor(version).seenByHw || {})[onlyHw === "4" ? "hw4" : "hw3"] || {}).countries || []
-          : trackerCountries(version);
-        const codes = countries.map(iso2).filter(c => c.length === 2);
-        const fallback = codes.length ? codes : trackerCountries(version);
-        if (!fallback.includes(cc)) return "FSD not seen in " + cc;
-      }
       if (!onlyHw) return text;
       const sentences = String(text || "").split(/(?<=[.!?])\s+/).filter(Boolean);
       const keep = sentences.filter(s => onlyHw === "4" ? /HW4|AI4/i.test(s) : /HW3|AI3|Lite/i.test(s));
       if (keep.length) return keep.join(" ");
       if (/no fsd/i.test(text)) return text;
       return "No FSD found on this exact build";
+    }
+
+    function fsdSeenNote(version, fsd, onlyHw, cc) {
+      const text = fsdFromHw(fsd && typeof fsd === "object" ? "" : "", fsd);
+      const claims = fsdSentences(text || fsd);
+      if (!claims.length) return "";
+      const by = (metaFor(version).seenByHw) || {};
+      const parts = [];
+      claims.forEach(s => {
+        const is4 = /HW4/.test(s);
+        const is3 = /HW3/.test(s);
+        if (onlyHw === "4" && !is4) return;
+        if (onlyHw === "3" && !is3) return;
+        const key = is4 ? "hw4" : "hw3";
+        const label = is4 ? "HW4" : "HW3";
+        const ver = (s.match(/v[\d.]+(?:\s*Lite)?/i) || [""])[0];
+        const codes = ((by[key] && by[key].countries) || []).map(iso2).filter(c => c.length === 2);
+        if (cc) {
+          parts.push(codes.includes(cc)
+            ? "FSD " + ver + " seen on " + label + " in " + cc
+            : "FSD " + ver + " not seen on " + label + " in " + cc);
+        } else if (codes.length) {
+          parts.push("FSD " + ver + " seen on " + label + " in " + codes.join(", "));
+        } else {
+          parts.push("FSD " + ver + " not seen on " + label);
+        }
+      });
+      return parts.join(". ") + (parts.length ? "." : "");
     }
 
     function fsdFromHw(hw, fsd) {
@@ -883,7 +902,7 @@ const APP_VERSION = "5.24";
         const show3 = tags.hw3 && hwFilter !== "4";
         const show4 = tags.hw4 && hwFilter !== "3";
         const hwHtml = (show3 ? `<span class="hw-mini hw3">HW3</span>` : "") + (show4 ? `<span class="hw-mini hw4">HW4</span>` : "") || "—";
-        const fsdHtml = fsdForFilter(r.hw, r.fsd, hwFilter, r.version, document.getElementById("f-cc").value);
+        const fsdHtml = fsdForFilter(r.hw, r.fsd, hwFilter);
         return `<tr class="${cls}" data-ver="${r.version}">
           <td>${badge}${r.version}</td>
           <td>${r.trunk}</td>
@@ -892,7 +911,7 @@ const APP_VERSION = "5.24";
           <td>${r.fleet}</td>
           <td>${fmtDate(firstSeenDate(r.version, r.first)) || "—"}</td>
           <td>${seenLines(r.version, hwFilter)}</td>
-          <td>${[includesLine(r.version), noteForFilter(r.note, hwFilter)].filter(Boolean).join(" ") || "—"}</td>
+          <td>${[includesLine(r.version), noteForFilter(r.note, hwFilter), fsdSeenNote(r.version, r.fsd, hwFilter, document.getElementById("f-cc").value)].filter(Boolean).join(" ") || "—"}</td>
         </tr>`;
       }).join("");
       document.getElementById("table-count").textContent = rows.length + " rows";
