@@ -1,1 +1,203 @@
-PLACEHOLDER_WILL_REPLACE
+{
+  "snapshot": "2026-12-12",
+  "date": "2026-12-12",
+  "note": "Daily snapshot 12-Dec-26. All leaves complete. Refreshed active versions with latest waves from Teslascope.",
+  "tree": {
+    "name": "2026",
+    "type": "year",
+    "children": [
+      {
+        "name": "2026.28",
+        "type": "feature",
+        "version": "2026.28",
+        "children": [
+          {
+            "name": "2026.28.5",
+            "type": "leaf",
+            "version": "2026.28.5",
+            "children": [],
+            "meta": {
+              "first": "2026-09-17",
+              "hw": "HW4",
+              "fsd": "HW4 has FSD v14.3.9.",
+              "last": "2026-11-01",
+              "seenIn": [
+                "AU"
+              ],
+              "seenByHw": {
+                "hw4": {
+                  "last": "2026-11-01",
+                  "countries": [
+                    "AU"
+                  ],
+                  "models": [
+                    "MY"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "2026.32",
+        "type": "feature",
+        "version": "2026.32",
+        "children": [
+          {
+            "name": "2026.32.7",
+            "type": "leaf",
+            "version": "2026.32.7",
+            "children": [],
+            "meta": {
+              "first": "2026-09-22",
+              "hw": "HW3 + HW4",
+              "fsd": "No FSD found on this exact build",
+              "last": "2026-10-25",
+              "seenIn": [
+                "US",
+                "AU"
+              ],
+              "seenByHw": {
+                "hw3": {
+                  "last": "2026-10-25",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "M3"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "2026.33",
+        "type": "feature",
+        "version": "2026.33",
+        "children": [
+          {
+            "name": "2026.33.5",
+            "type": "leaf",
+            "version": "2026.33.5",
+            "children": [],
+            "meta": {
+              "first": "2026-10-06",
+              "hw": "HW3 + HW4",
+              "fsd": "HW4 has FSD v14.3.11.",
+              "last": "2026-11-01",
+              "seenIn": [
+                "US"
+              ],
+              "seenByHw": {
+                "hw4": {
+                  "last": "2026-11-01",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MY"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "2026.39",
+        "type": "feature",
+        "version": "2026.39",
+        "children": [
+          {
+            "name": "2026.39.6",
+            "type": "leaf",
+            "version": "2026.39.6",
+            "children": [],
+            "meta": {
+              "first": "2026-11-01",
+              "hw": "HW4",
+              "fsd": "No FSD found on this exact build",
+              "last": "2026-11-20",
+              "seenIn": [
+                "DE"
+              ],
+              "seenByHw": {
+                "hw4": {
+                  "last": "2026-11-20",
+                  "countries": [
+                    "DE"
+                  ],
+                  "models": [
+                    "MY"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "2026.0.1",
+        "type": "point",
+        "version": "2026.0.1",
+        "children": [],
+        "meta": {
+          "first": "2026-01-01",
+          "hw": "HW3 + HW4",
+          "fsd": "No FSD found on this exact build",
+          "last": "2026-12-01",
+          "seenIn": [
+            "US"
+          ],
+          "seenByHw": {
+            "hw3": {
+              "last": "2026-12-01",
+              "countries": [
+                "US"
+              ],
+              "models": [
+                "MY"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "2026.2.3",
+        "type": "point",
+        "version": "2026.2.3",
+        "children": [],
+        "meta": {
+          "first": "2026-01-15",
+          "hw": "HW3 + HW4",
+          "fsd": "No FSD found on this exact build",
+          "last": "2026-10-01",
+          "seenIn": [
+            "US"
+          ],
+          "seenByHw": {
+            "hw3": {
+              "last": "2026-10-01",
+              "countries": [
+                "US"
+              ],
+              "models": [
+                "M3"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "2026.8.5",
+        "type": "point",
+        "version": "2026.8.5",
+        "children": [],
+        "meta": {
+          "first": "2026-03-01",
+          "hw": "HW3 + HW4",
+          "fsd": "No FSD found on this exact build",
+          "last": "2026-09-01",
