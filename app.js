@@ -1,4 +1,4 @@
-const APP_VERSION = "5.23";
+const APP_VERSION = "5.24";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -416,8 +416,17 @@ const APP_VERSION = "5.23";
       return t.replace(/\s{2,}/g, " ").replace(/\(\s*,/g, "(").replace(/,\s*\)/g, ")").trim();
     }
 
-    function fsdForFilter(hw, fsd, onlyHw) {
+    function fsdForFilter(hw, fsd, onlyHw, version, cc) {
       const text = fsdFromHw(hw, fsd);
+      const none = !text || text === "—" || /no fsd/i.test(text);
+      if (cc && version && !none) {
+        const countries = onlyHw
+          ? ((metaFor(version).seenByHw || {})[onlyHw === "4" ? "hw4" : "hw3"] || {}).countries || []
+          : trackerCountries(version);
+        const codes = countries.map(iso2).filter(c => c.length === 2);
+        const fallback = codes.length ? codes : trackerCountries(version);
+        if (!fallback.includes(cc)) return "FSD not seen in " + cc;
+      }
       if (!onlyHw) return text;
       const sentences = String(text || "").split(/(?<=[.!?])\s+/).filter(Boolean);
       const keep = sentences.filter(s => onlyHw === "4" ? /HW4|AI4/i.test(s) : /HW3|AI3|Lite/i.test(s));
@@ -874,7 +883,7 @@ const APP_VERSION = "5.23";
         const show3 = tags.hw3 && hwFilter !== "4";
         const show4 = tags.hw4 && hwFilter !== "3";
         const hwHtml = (show3 ? `<span class="hw-mini hw3">HW3</span>` : "") + (show4 ? `<span class="hw-mini hw4">HW4</span>` : "") || "—";
-        const fsdHtml = fsdForFilter(r.hw, r.fsd, hwFilter);
+        const fsdHtml = fsdForFilter(r.hw, r.fsd, hwFilter, r.version, document.getElementById("f-cc").value);
         return `<tr class="${cls}" data-ver="${r.version}">
           <td>${badge}${r.version}</td>
           <td>${r.trunk}</td>
