@@ -1,0 +1,190 @@
+  "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {}
+              }
+            }
+          },
+          {
+            "version": "2026.38.200",
+            "meta": {
+              "first": "2026-11-25",
+              "hw": "HW4",
+              "fsd": "No FSD found on this exact build",
+              "last": "2026-12-13",
+              "seenIn": "US",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {}
+              }
+            }
+          },
+          {
+            "version": "2026.38.300",
+            "meta": {
+              "first": "2026-12-12",
+              "hw": "HW4",
+              "fsd": "HW4 FSD v15 features including quieter turn signals. No FSD Lite on HW3.",
+              "last": "2026-12-13",
+              "seenIn": "US",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {}
+              }
+            }
+          }
+        ]
+      },
+      {
+        "version": "2026.39",
+        "children": [
+          {
+            "version": "2026.39.100",
+            "meta": {
+              "first": "2026-11-11",
+              "hw": "HW4",
+              "fsd": "No FSD found on this exact build",
+              "last": "2026-12-13",
+              "seenIn": "US",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {}
+              }
+            }
+          }
+        ]
+      },
+      {
+        "version": "2026.44",
+        "children": [
+          {
+            "version": "2026.44.1",
+            "meta": {
+              "first": "2026-11-16",
+              "hw": "HW3 + HW4",
+              "fsd": "HW3 FSD Lite v14.3. HW4 FSD v14.3.13.",
+              "last": "2026-12-13",
+              "seenIn": "US,EU,TW,IL,MY,HK",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US",
+                    "EU",
+                    "TW",
+                    "IL",
+                    "MY",
+                    "HK"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US",
+                    "EU",
+                    "TW",
+                    "IL",
+                    "MY",
+                    "HK"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "version": "2026.44.2",
+            "meta": {
+              "first": "2026-12-11",
+              "hw": "HW3 + HW4",
+              "fsd": "No FSD found on this exact build",
+              "last": "2026-12-13",
+              "seenIn": "US",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "version": "2026.44.2.1",
+            "meta": {
+              "first": "2026-12-08",
+              "hw": "HW3 + HW4",
+              "fsd": "No FSD found on this exact build",
+              "last": "2026-12-13",
+              "seenIn": "US",
+              "seenByHw": {
+              
