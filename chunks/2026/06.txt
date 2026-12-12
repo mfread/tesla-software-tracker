@@ -1,0 +1,184 @@
+              "fsd": "No FSD found on this exact build",
+              "last": "2026-12-13",
+              "seenIn": "AU,US",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "AU",
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "AU",
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "version": "2026.38.6.1",
+            "meta": {
+              "first": "2026-10-30",
+              "hw": "HW3",
+              "fsd": "No FSD found on this exact build",
+              "last": "2026-12-13",
+              "seenIn": "AU,NZ",
+              "seenByHw": {
+                "HW4": {},
+                "HW3": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "AU",
+                    "NZ"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "version": "2026.38.6.6",
+            "meta": {
+              "first": "2026-12-01",
+              "hw": "HW4",
+              "fsd": "No FSD found on this exact build",
+              "last": "2026-12-13",
+              "seenIn": "US",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {}
+              }
+            }
+          },
+          {
+            "version": "2026.38.6.11",
+            "meta": {
+              "first": "2026-11-21",
+              "hw": "HW4",
+              "fsd": "HW4 FSD v15.0.1. No FSD Lite on HW3.",
+              "last": "2026-12-13",
+              "seenIn": "US",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {}
+              }
+            }
+          },
+          {
+            "version": "2026.38.6.12",
+            "meta": {
+              "first": "2026-12-02",
+              "hw": "HW4",
+              "fsd": "HW4 FSD v15.0.2. No FSD Lite on HW3.",
+              "last": "2026-12-13",
+              "seenIn": "US",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {}
+              }
+            }
+          },
+          {
+            "version": "2026.38.6.13",
+            "meta": {
+              "first": "2026-12-06",
+              "hw": "HW4",
+              "fsd": "HW4 FSD v15.0.3. No FSD Lite on HW3.",
+              "last": "2026-12-13",
+              "seenIn": "US,CA",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US",
+                    "CA"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {}
+              }
+            }
+          },
+          {
+            "version": "2026.38.100",
+            "meta": {
+              "first": "2026-11-12",
+              "hw": "HW4",
+              "fsd": "No FSD found on this exact build",
+              "last": "2026-12-13",
+              "seenIn": "US",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                  
