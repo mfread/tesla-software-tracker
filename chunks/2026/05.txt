@@ -1,0 +1,184 @@
+       "hw": "HW4",
+              "fsd": "HW4 FSD v14.3.12 Down Under. No FSD Lite on HW3.",
+              "last": "2026-12-13",
+              "seenIn": "AU,NZ",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "AU",
+                    "NZ"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {}
+              }
+            }
+          },
+          {
+            "version": "2026.38.5.6",
+            "meta": {
+              "first": "2026-10-25",
+              "hw": "HW4",
+              "fsd": "HW4 FSD v14.3.12 Down Under. No FSD Lite on HW3.",
+              "last": "2026-12-13",
+              "seenIn": "AU,NZ",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "AU",
+                    "NZ"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {}
+              }
+            }
+          },
+          {
+            "version": "2026.38.5.10",
+            "meta": {
+              "first": "2026-10-20",
+              "hw": "HW3 + HW4",
+              "fsd": "HW3 FSD Lite v14.3. HW4 FSD v14.3.13.",
+              "last": "2026-12-13",
+              "seenIn": "US",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "version": "2026.38.5.11",
+            "meta": {
+              "first": "2026-10-25",
+              "hw": "HW3 + HW4",
+              "fsd": "HW3 FSD Lite v14.3. HW4 FSD v14.3.13.",
+              "last": "2026-12-13",
+              "seenIn": "US,CA",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US",
+                    "CA"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US",
+                    "CA"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "version": "2026.38.5.12",
+            "meta": {
+              "first": "2026-11-05",
+              "hw": "HW4",
+              "fsd": "HW4 FSD v14.3.13. No FSD Lite on HW3.",
+              "last": "2026-12-13",
+              "seenIn": "US",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {}
+              }
+            }
+          },
+          {
+            "version": "2026.38.5.13",
+            "meta": {
+              "first": "2026-11-14",
+              "hw": "HW4",
+              "fsd": "HW4 FSD v14.3.13. No FSD Lite on HW3.",
+              "last": "2026-12-13",
+              "seenIn": "US,CA",
+              "seenByHw": {
+                "HW4": {
+                  "last": "2026-12-13",
+                  "countries": [
+                    "US",
+                    "CA"
+                  ],
+                  "models": [
+                    "MS",
+                    "MX",
+                    "M3",
+                    "MY",
+                    "CT"
+                  ]
+                },
+                "HW3": {}
+              }
+            }
+          },
+          {
+            "version": "2026.38.6",
+            "meta": {
+              "first": "2026-10-30",
+              "hw": "HW3 + HW4",
