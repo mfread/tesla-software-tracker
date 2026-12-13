@@ -1,11 +1,11 @@
-"first": "2026-10-13",
+    "first": "2026-10-13",
               "hw": "HW3 + HW4",
               "fsd": "No FSD found on this exact build",
-              "last": "2026-12-13",
+              "last": "2026-12-14",
               "seenIn": "US",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US"
                   ],
@@ -18,7 +18,7 @@
                   ]
                 },
                 "HW3": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US"
                   ],
@@ -38,11 +38,11 @@
               "first": "2026-10-19",
               "hw": "HW3 + HW4",
               "fsd": "No FSD found on this exact build",
-              "last": "2026-12-13",
+              "last": "2026-12-14",
               "seenIn": "US",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US"
                   ],
@@ -55,7 +55,7 @@
                   ]
                 },
                 "HW3": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US"
                   ],
@@ -75,11 +75,11 @@
               "first": "2026-10-26",
               "hw": "HW3 + HW4",
               "fsd": "No FSD found on this exact build",
-              "last": "2026-12-13",
+              "last": "2026-12-14",
               "seenIn": "US",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US"
                   ],
@@ -92,7 +92,7 @@
                   ]
                 },
                 "HW3": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US"
                   ],
@@ -117,12 +117,12 @@
               "first": "2026-10-06",
               "hw": "HW3",
               "fsd": "HW3 FSD Lite v14.3. No HW4 FSD on this exact build.",
-              "last": "2026-12-13",
+              "last": "2026-12-14",
               "seenIn": "US",
               "seenByHw": {
                 "HW4": {},
                 "HW3": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US"
                   ],
@@ -147,11 +147,11 @@
               "first": "2026-09-29",
               "hw": "HW3 + HW4",
               "fsd": "No FSD found on this exact build",
-              "last": "2026-12-13",
+              "last": "2026-12-14",
               "seenIn": "US,UA",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US",
                     "UA"
@@ -165,7 +165,7 @@
                   ]
                 },
                 "HW3": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US",
                     "UA"
@@ -186,4 +186,4 @@
               "first": "2026-10-08",
               "hw": "HW3 + HW4",
               "fsd": "No FSD found on this exact build",
-              "last
+              "

@@ -1,5 +1,5 @@
-  "HW4": {
-                  "last": "2026-12-13",
+      "HW4": {
+                  "last": "2026-12-14",
                   "countries": [
                     "US"
                   ],
@@ -12,7 +12,7 @@
                   ]
                 },
                 "HW3": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US"
                   ],
@@ -32,11 +32,11 @@
               "first": "2026-11-26",
               "hw": "HW3 + HW4",
               "fsd": "No FSD found on this exact build",
-              "last": "2026-12-13",
+              "last": "2026-12-14",
               "seenIn": "US,EU,TW",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US",
                     "EU",
@@ -51,7 +51,7 @@
                   ]
                 },
                 "HW3": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US",
                     "EU",
@@ -73,11 +73,11 @@
               "first": "2026-12-02",
               "hw": "HW3 + HW4",
               "fsd": "HW4 FSD v14.3.13. HW3 FSD Lite v14.3.",
-              "last": "2026-12-13",
+              "last": "2026-12-14",
               "seenIn": "US,EU,TW,IL,SG,CO,TR,HK,MY",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US",
                     "EU",
@@ -98,7 +98,7 @@
                   ]
                 },
                 "HW3": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US",
                     "EU",
@@ -126,11 +126,11 @@
               "first": "2026-12-12",
               "hw": "HW3 + HW4",
               "fsd": "No FSD found on this exact build",
-              "last": "2026-12-13",
+              "last": "2026-12-14",
               "seenIn": "US,DE,AT",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US",
                     "DE",
@@ -145,7 +145,7 @@
                   ]
                 },
                 "HW3": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US",
                     "DE",
@@ -167,11 +167,11 @@
               "first": "2026-12-09",
               "hw": "HW3 + HW4",
               "fsd": "HW4 FSD v15.1. No FSD Lite on HW3.",
-              "last": "2026-12-13",
+              "last": "2026-12-14",
               "seenIn": "US",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-13",
+                  "last": "2026-12-14",
                   "countries": [
                     "US"
                   ],
@@ -184,4 +184,4 @@
                   ]
                 },
                 "HW3": {
-        
+    
