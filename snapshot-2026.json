@@ -1,8 +1,8 @@
 {
-  "snapshot": "2026-12-14",
-  "date": "2026-12-14",
+  "snapshot": "2026-12-15",
+  "date": "2026-12-15",
   "meta": {
-    "note": "Retry update 2026-12-14. Sources: Teslascope, Volts & Bots, Not a Tesla App, Tessie, TeslaFi, TeslAnt. New leaves: 2026.44.25.6, 2026.46.3.2. Updated last-seen for active builds."
+    "note": "Retry update 2026-12-15. Sources: Teslascope, Volts & Bots, Not a Tesla App, Tessie, TeslaFi, TeslAnt. Corrected 2026.44.25.6 to HW4 FSD v15.1.1. Updated last-seen for active builds."
   },
   "tree": {
     "version": "2026",
@@ -1100,11 +1100,11 @@
               "first": "2026-11-14",
               "hw": "HW4",
               "fsd": "HW4 FSD v14.3.13. No FSD Lite on HW3.",
-              "last": "2026-12-14",
+              "last": "2026-12-15",
               "seenIn": "US,CA",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-14",
+                  "last": "2026-12-15",
                   "countries": [
                     "US",
                     "CA"
@@ -1270,11 +1270,11 @@
               "first": "2026-12-06",
               "hw": "HW4",
               "fsd": "HW4 FSD v15.0.3. No FSD Lite on HW3.",
-              "last": "2026-12-14",
+              "last": "2026-12-15",
               "seenIn": "US,CA",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-14",
+                  "last": "2026-12-15",
                   "countries": [
                     "US",
                     "CA"
@@ -1411,11 +1411,11 @@
               "first": "2026-11-16",
               "hw": "HW3 + HW4",
               "fsd": "HW3 FSD Lite v14.3. HW4 FSD v14.3.13.",
-              "last": "2026-12-14",
+              "last": "2026-12-15",
               "seenIn": "US,EU,TW,IL,MY,HK",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-14",
+                  "last": "2026-12-15",
                   "countries": [
                     "US",
                     "EU",
@@ -1433,7 +1433,7 @@
                   ]
                 },
                 "HW3": {
-                  "last": "2026-12-14",
+                  "last": "2026-12-15",
                   "countries": [
                     "US",
                     "EU",
@@ -1573,11 +1573,11 @@
               "first": "2026-12-02",
               "hw": "HW3 + HW4",
               "fsd": "HW4 FSD v14.3.13. HW3 FSD Lite v14.3.",
-              "last": "2026-12-14",
+              "last": "2026-12-15",
               "seenIn": "US,EU,TW,IL,SG,CO,TR,HK,MY",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-14",
+                  "last": "2026-12-15",
                   "countries": [
                     "US",
                     "EU",
@@ -1598,7 +1598,7 @@
                   ]
                 },
                 "HW3": {
-                  "last": "2026-12-14",
+                  "last": "2026-12-15",
                   "countries": [
                     "US",
                     "EU",
@@ -1626,11 +1626,11 @@
               "first": "2026-12-12",
               "hw": "HW3 + HW4",
               "fsd": "No FSD found on this exact build",
-              "last": "2026-12-14",
+              "last": "2026-12-15",
               "seenIn": "US,DE,AT",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-14",
+                  "last": "2026-12-15",
                   "countries": [
                     "US",
                     "DE",
@@ -1645,7 +1645,7 @@
                   ]
                 },
                 "HW3": {
-                  "last": "2026-12-14",
+                  "last": "2026-12-15",
                   "countries": [
                     "US",
                     "DE",
@@ -1702,36 +1702,24 @@
             "version": "2026.44.25.6",
             "meta": {
               "first": "2026-12-13",
-              "hw": "HW3 + HW4",
-              "fsd": "No FSD found on this exact build",
-              "last": "2026-12-14",
-              "seenIn": "US",
+              "hw": "HW4",
+              "fsd": "HW4 FSD v15.1.1. No FSD Lite on HW3.",
+              "last": "2026-12-15",
+              "seenIn": "US,CA",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-14",
+                  "last": "2026-12-15",
                   "countries": [
-                    "US"
+                    "US",
+                    "CA"
                   ],
                   "models": [
-                    "MS",
-                    "MX",
                     "M3",
                     "MY",
                     "CT"
                   ]
                 },
-                "HW3": {
-                  "last": "2026-12-14",
-                  "countries": [
-                    "US"
-                  ],
-                  "models": [
-                    "MS",
-                    "MX",
-                    "M3",
-                    "MY"
-                  ]
-                }
+                "HW3": {}
               }
             }
           }
@@ -1746,11 +1734,11 @@
               "first": "2026-12-06",
               "hw": "HW4",
               "fsd": "HW4 FSD v14.3.13. No FSD Lite on HW3.",
-              "last": "2026-12-14",
+              "last": "2026-12-15",
               "seenIn": "EU,IT,NL",
               "seenByHw": {
                 "HW4": {
-                  "last": "2026-12-14",
+                  "last": "2026-12-15",
                   "countries": [
                     "EU",
                     "IT",
@@ -1777,9 +1765,9 @@
             "version": "2026.46.3.2",
             "meta": {
               "first": "2026-12-13",
-              "hw": "HW3 + HW4",
-              "fsd": "No FSD found on this exact build",
-              "last": "2026-12-14",
+              "hw": "HW4",
+              "fsd": "HW4 FSD (Supervised) on this build. No FSD Lite on HW3.",
+              "last": "2026-12-15",
               "seenIn": "US",
               "seenByHw": {
                 "HW4": {
