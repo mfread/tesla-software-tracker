@@ -1,4 +1,4 @@
-const APP_VERSION = "5.26";
+const APP_VERSION = "5.27";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -378,8 +378,8 @@ const APP_VERSION = "5.26";
 
     function fsdSentences(text) {
       const t = String(text || "");
-      const hw4 = t.match(/HW4\s+has\s+FSD\s*v?([\d.]+)|FSD\s*(v?[\d.]+)\s*(?:for|on)\s+HW4|HW4\s+FSD\s*(v?[\d.]+)|FSD\s*(v?[\d.]+)[^.()]{0,24}\(HW4\)/i);
-      const hw3 = t.match(/HW3\s+has\s+FSD\s*v?([\d.]+)\s*Lite|FSD\s*(v?[\d.]+)\s*Lite\s*(?:for|on)\s+HW3|HW3\s+(?:has\s+)?(?:FSD\s*)?(v?[\d.]+)\s*Lite|(v?[\d.]+)\s*Lite\s+for\s+HW3/i);
+      const hw4 = t.match(/HW4\s+has\s+FSD\s*v?([\d.]+)|HW4\s+FSD\s*(?:v)?([\d.]+)|FSD\s*(v?[\d.]+)\s*(?:for|on)\s+HW4|FSD\s*(v?[\d.]+)[^.()]{0,24}\(HW4\)/i);
+      const hw3 = t.match(/HW3\s+has\s+FSD\s*v?([\d.]+)\s*Lite|HW3\s+FSD\s*Lite\s*(?:v)?([\d.]+)|FSD\s*(v?[\d.]+)\s*Lite\s*(?:for|on)\s+HW3|HW3\s+(?:has\s+)?(?:FSD\s*)?(v?[\d.]+)\s*Lite|(v?[\d.]+)\s*Lite\s+for\s+HW3/i);
       const v4 = hw4 && (hw4[1] || hw4[2] || hw4[3] || hw4[4]);
       const v3 = hw3 && (hw3[1] || hw3[2] || hw3[3] || hw3[4]);
       const clean = v => String(v || "").replace(/^v/i, "").replace(/\.+$/, "");
@@ -441,11 +441,11 @@ const APP_VERSION = "5.26";
         if (cc) {
           parts.push(codes.includes(cc)
             ? "FSD " + ver + " seen on " + label + " cars in " + cc + "."
-            : "FSD " + ver + " not seen on " + label + " cars in " + cc + ".");
+            : "FSD " + ver + " not seen on any " + label + " cars in " + cc + ".");
         } else if (codes.length) {
           parts.push("FSD " + ver + " seen on " + label + " cars in " + codes.join(", ") + ".");
         } else {
-          parts.push("FSD " + ver + " not seen on " + label + " cars.");
+          parts.push("FSD " + ver + " not seen on any " + label + " cars.");
         }
       });
       return parts.join(" ");
@@ -673,7 +673,7 @@ const APP_VERSION = "5.26";
           rows.push({
             version: ver,
             name: leaf.name,
-            trunk: trunk.name,
+            trunk: trunk.name || trunk.version || "",
             hw: m.hw || "",
             fsd: m.fsd || "—",
             fleet: m.fleet || "—",
@@ -1651,6 +1651,19 @@ const APP_VERSION = "5.26";
       return false;
     }
 
+    function normalizeMeta(m) {
+      const out = Object.assign({}, m);
+      if (typeof out.seenIn === "string") out.seenIn = out.seenIn.split(/[\s,]+/).filter(Boolean);
+      const by = out.seenByHw || {};
+      const norm = {};
+      Object.keys(by).forEach(k => {
+        const key = /4/.test(k) ? "hw4" : /3/.test(k) ? "hw3" : k.toLowerCase();
+        norm[key] = by[k];
+      });
+      out.seenByHw = norm;
+      return out;
+    }
+
     function applySnapshot(data) {
       if (!snapshotHasPayload(data)) return false;
       const date = data.snapshot || data.DATA_SNAPSHOT || data.date;
@@ -1671,6 +1684,17 @@ const APP_VERSION = "5.26";
       }
       const tree = data.tree || data.TREE_DATA;
       if (tree && typeof tree === "object" && (tree.children || tree.name)) {
+        (tree.children || []).forEach(trunk => {
+          if (!trunk.name) trunk.name = trunk.version || "trunk";
+          (trunk.children || []).forEach(leaf => {
+            if (!leaf.name) leaf.name = leaf.version || "";
+            const m = leaf.meta;
+            if (m && typeof m === "object") {
+              const ver = leaf.version || extractVer(leaf.name);
+              if (ver) META[ver] = normalizeMeta(m);
+            }
+          });
+        });
         TREE_DATA = tree;
       }
       const next = data.nextMap || data.NEXT_MAP;
