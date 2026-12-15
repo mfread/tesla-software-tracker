@@ -1,4 +1,4 @@
-const APP_VERSION = "5.29";
+const APP_VERSION = "5.30";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -1410,11 +1410,15 @@ const APP_VERSION = "5.29";
         if (by.hw3 && (by.hw3.countries || by.hw3.models || by.hw3.last)) tags.hw3 = true;
         if (by.hw4 && (by.hw4.countries || by.hw4.models || by.hw4.last)) tags.hw4 = true;
         const fsd = parseFsdBadges(m.fsd, tags);
+        const ver = d.data.version || extractVer(d.data.name);
+        const cc3 = hwPack(ver, "hw3").codes;
+        const cc4 = hwPack(ver, "hw4").codes;
+        const where = (label, codes) => label + " cars" + (codes.length ? " in " + codes.join(", ") : "");
         const list = [];
-        if (tags.hw3) list.push({ t: "HW3", cls: "hw-tag hw3" });
-        if (fsd.hw3) list.push({ t: fsd.hw3, cls: "fsd-tag hw3" });
-        if (tags.hw4) list.push({ t: "HW4", cls: "hw-tag hw4" });
-        if (fsd.hw4) list.push({ t: fsd.hw4, cls: "fsd-tag hw4" });
+        if (tags.hw3) list.push({ t: "HW3", cls: "hw-tag hw3", tip: ver + " seen on " + where("HW3", cc3) + "." });
+        if (fsd.hw3) list.push({ t: fsd.hw3, cls: "fsd-tag hw3", tip: fsd.hw3 + " seen on " + where("HW3", cc3) + "." });
+        if (tags.hw4) list.push({ t: "HW4", cls: "hw-tag hw4", tip: ver + " seen on " + where("HW4", cc4) + "." });
+        if (fsd.hw4) list.push({ t: fsd.hw4, cls: "fsd-tag hw4", tip: fsd.hw4 + " seen on " + where("HW4", cc4) + "." });
         if (!list.length) return;
         const isLeft = !!d.children;
         const labelW = (d.data.name || "").length * 6.2;
@@ -1422,7 +1426,7 @@ const APP_VERSION = "5.29";
         const sel = d3.select(this);
         list.forEach(tag => {
           const w = Math.max(28, Math.round(tag.t.length * 4.7 + 10));
-          sel.append("rect")
+          const rect = sel.append("rect")
             .attr("x", x)
             .attr("y", -7)
             .attr("width", w)
@@ -1431,12 +1435,17 @@ const APP_VERSION = "5.29";
             .attr("fill", "#0a0a0a")
             .attr("stroke", "#9aa0a6")
             .attr("stroke-width", 0.8);
-          sel.append("text")
+          const label = sel.append("text")
             .attr("class", tag.cls)
             .attr("x", x + w / 2)
             .attr("y", 3)
             .attr("text-anchor", "middle")
             .text(tag.t);
+          [rect, label].forEach(el => el
+            .style("cursor", "help")
+            .on("mouseover", event => { event.stopPropagation(); showBadgeTip(event, tag.tip); })
+            .on("mousemove", event => { event.stopPropagation(); showBadgeTip(event, tag.tip); })
+            .on("mouseout", event => { event.stopPropagation(); hideTip(); }));
           x += w + 4;
         });
       });
@@ -1534,6 +1543,17 @@ const APP_VERSION = "5.29";
     function hideTip() {
       const tip = document.getElementById("tooltip");
       if (tip) tip.style.display = "none";
+    }
+
+    function showBadgeTip(event, text) {
+      if (!canHoverTip()) return;
+      const tip = document.getElementById("tooltip");
+      tip.innerHTML = text;
+      tip.style.display = "block";
+      const wrap = document.getElementById("tree-container");
+      const box = wrap.getBoundingClientRect();
+      tip.style.left = Math.min(event.clientX - box.left + 12, box.width - 280) + "px";
+      tip.style.top = Math.max(8, event.clientY - box.top - 36) + "px";
     }
 
     function showTip(event, d) {
