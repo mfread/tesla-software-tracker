@@ -1,4 +1,4 @@
-const APP_VERSION = "5.27";
+const APP_VERSION = "5.28";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -423,7 +423,7 @@ const APP_VERSION = "5.27";
       const keep = sentences.filter(s => onlyHw === "4" ? /HW4|AI4/i.test(s) : /HW3|AI3|Lite/i.test(s));
       if (keep.length) return keep.join(" ");
       if (/no fsd/i.test(text)) return text;
-      return "No FSD found on this exact build";
+      return "No FSD found in this exact build";
     }
 
     function fsdSeenNote(version, fsd, onlyHw, cc) {
@@ -1660,6 +1660,7 @@ const APP_VERSION = "5.27";
         const key = /4/.test(k) ? "hw4" : /3/.test(k) ? "hw3" : k.toLowerCase();
         norm[key] = by[k];
       });
+      if (typeof out.fsd === "string") out.fsd = out.fsd.replace(/No FSD found on this exact build/g, "No FSD found in this exact build");
       out.seenByHw = norm;
       return out;
     }
