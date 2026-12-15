@@ -1,4 +1,4 @@
-const APP_VERSION = "5.28";
+const APP_VERSION = "5.29";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -257,23 +257,26 @@ const APP_VERSION = "5.28";
     function parseFsdBadges(fsd, tags) {
       const raw = String(fsd || "").trim();
       const low = raw.toLowerCase();
-      if (!raw || low === "—" || /^none\b/.test(low) || /no new fsd|no fsd found|no lite/.test(low)) {
+      if (!raw || low === "—" || /^none\b/.test(low) || /^no fsd found/.test(low)) {
         return { hw3: "", hw4: "" };
       }
       let hw3 = "", hw4 = "";
-      raw.split(/\s*(?:\+|\/| and )\s*/i).forEach(part => {
-        const lite = /lite/i.test(part);
-        const is3 = /hw3|ai3/i.test(part);
-        const is4 = /hw4|ai4/i.test(part);
-        const m = part.match(/v\s*(\d{1,2}(?:\.\d+){0,3})/i) || part.match(/\b(\d{1,2}(?:\.\d+){1,3})\b/);
+      raw.split(/(?<=[.!?])\s+|\s*(?:\+|\/| and )\s*/i).forEach(part => {
+        const p = part.trim();
+        if (!p || /no fsd|no lite|not seen/i.test(p)) return;
+        const lite = /lite/i.test(p);
+        const is3 = /hw3|ai3/i.test(p);
+        const is4 = /hw4|ai4/i.test(p);
+        const m = p.match(/v\s*(\d{1,2}(?:\.\d+){0,3})/i) || p.match(/\b(\d{1,2}(?:\.\d+){1,3})\b/);
         const ver = m ? m[1] : "";
         if (!ver && !lite) return;
-        const label = lite ? ("FSD Lite" + (ver ? " v" + ver : "")) : ("FSD v" + ver);
-        if (is3 || (lite && !is4)) hw3 = label;
-        else if (is4) hw4 = label;
-        else if (tags.hw4 && !tags.hw3) hw4 = label;
-        else if (tags.hw3 && !tags.hw4) hw3 = label;
-        else if (tags.hw4) hw4 = label;
+        if (is4 && !lite) hw4 = "FSD v" + ver;
+        if (is3 && lite) hw3 = "FSD Lite" + (ver ? " v" + ver : "");
+        else if (lite && !is4) hw3 = "FSD Lite" + (ver ? " v" + ver : "");
+        else if (is4) hw4 = "FSD v" + ver;
+        else if (is3) hw3 = "FSD v" + ver;
+        else if (tags && tags.hw4 && !tags.hw3) hw4 = "FSD v" + ver;
+        else if (tags && tags.hw3 && !tags.hw4) hw3 = "FSD v" + ver;
       });
       return { hw3, hw4 };
     }
@@ -1403,6 +1406,9 @@ const APP_VERSION = "5.28";
         if (d.data.type === "root" || d.children) return;
         const m = metaFor(d.data.version || extractVer(d.data.name));
         const tags = parseHw(m.hw);
+        const by = m.seenByHw || {};
+        if (by.hw3 && (by.hw3.countries || by.hw3.models || by.hw3.last)) tags.hw3 = true;
+        if (by.hw4 && (by.hw4.countries || by.hw4.models || by.hw4.last)) tags.hw4 = true;
         const fsd = parseFsdBadges(m.fsd, tags);
         const list = [];
         if (tags.hw3) list.push({ t: "HW3", cls: "hw-tag hw3" });
