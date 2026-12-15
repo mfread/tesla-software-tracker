@@ -1,4 +1,4 @@
-const APP_VERSION = "5.25";
+const APP_VERSION = "5.26";
     const CALENDAR_YEAR = new Date().getFullYear();
     const AVAILABLE_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020];
     function liveYears() { return [CALENDAR_YEAR, CALENDAR_YEAR - 1]; }
@@ -427,10 +427,7 @@ const APP_VERSION = "5.25";
     }
 
     function fsdSeenNote(version, fsd, onlyHw, cc) {
-      const text = fsdFromHw(fsd && typeof fsd === "object" ? "" : "", fsd);
-      const claims = fsdSentences(text || fsd);
-      if (!claims.length) return "";
-      const by = (metaFor(version).seenByHw) || {};
+      const claims = fsdSentences(fsdFromHw("", fsd) || fsd);
       const parts = [];
       claims.forEach(s => {
         const is4 = /HW4/.test(s);
@@ -440,18 +437,37 @@ const APP_VERSION = "5.25";
         const key = is4 ? "hw4" : "hw3";
         const label = is4 ? "HW4" : "HW3";
         const ver = (s.match(/v[\d.]+(?:\s*Lite)?/i) || [""])[0];
-        const codes = ((by[key] && by[key].countries) || []).map(iso2).filter(c => c.length === 2);
+        const codes = hwPack(version, key).codes;
         if (cc) {
           parts.push(codes.includes(cc)
-            ? "FSD " + ver + " seen on " + label + " in " + cc
-            : "FSD " + ver + " not seen on " + label + " in " + cc);
+            ? "FSD " + ver + " seen on " + label + " cars in " + cc + "."
+            : "FSD " + ver + " not seen on " + label + " cars in " + cc + ".");
         } else if (codes.length) {
-          parts.push("FSD " + ver + " seen on " + label + " in " + codes.join(", "));
+          parts.push("FSD " + ver + " seen on " + label + " cars in " + codes.join(", ") + ".");
         } else {
-          parts.push("FSD " + ver + " not seen on " + label);
+          parts.push("FSD " + ver + " not seen on " + label + " cars.");
         }
       });
-      return parts.join(". ") + (parts.length ? "." : "");
+      return parts.join(" ");
+    }
+
+    function versionSeenNote(version, onlyHw) {
+      const order = onlyHw === "4" ? ["hw4"] : onlyHw === "3" ? ["hw3"] : ["hw3", "hw4"];
+      const bits = [];
+      order.forEach(key => {
+        const label = key === "hw4" ? "HW4" : "HW3";
+        const codes = hwPack(version, key).codes;
+        if (codes.length) bits.push(label + " cars in " + codes.join(", "));
+      });
+      if (!bits.length) {
+        const car = (cars || []).find(c => carHasVersion(c, version));
+        if (car) {
+          const label = String(car.hw || "") === "4" ? "HW4" : "HW3";
+          const cc = carCountry(car);
+          bits.push(label + " cars" + (cc ? " in " + cc : "") + " (from a saved car)");
+        }
+      }
+      return bits.length ? version + " seen on " + bits.join(" and ") + "." : "";
     }
 
     function fsdFromHw(hw, fsd) {
@@ -566,79 +582,37 @@ const APP_VERSION = "5.25";
       return MODEL_ORDER.filter(c => out.includes(c));
     }
 
-    function seenLines(version, onlyHw) {
+    function hwPack(version, key) {
       const m = metaFor(version);
-      const codes = seenCodes(version);
-      const hw = parseHw(m.hw);
-      const by = m.seenByHw || {};
-      const has4 = !!(hw.hw4 || by.hw4);
-      const has3 = !!(hw.hw3 || by.hw3);
-      function pack(key) {
-        const info = by[key] || {};
-        return {
-          cc: (info.countries && info.countries.length ? info.countries : codes).map(iso2).filter(c => c.length === 2),
-          models: modelCodes(info.models || m.models),
-          d: fmtDate(info.last || m.last || m.first)
-        };
-      }
-      function phrase(label, d, cc, models) {
-        if (!cc.length && !models.length) return "";
-        const cars = models.length ? " on " + models.join(", ") : " (cars unknown)";
-        return label + " last seen" + (d ? " on " + d : "") + (cc.length ? " in " + cc.join(", ") : "") + cars;
-      }
-      const lines = [];
-      if (has4 && has3) {
-        const a = pack("hw4"), b = pack("hw3");
-        const sharedCc = a.cc.filter(c => b.cc.includes(c));
-        const sharedModels = a.models.filter(c => b.models.includes(c));
-        const only4cc = a.cc.filter(c => !b.cc.includes(c));
-        const only3cc = b.cc.filter(c => !a.cc.includes(c));
-        const only4m = a.models.filter(c => !b.models.includes(c));
-        const only3m = b.models.filter(c => !a.models.includes(c));
-        const sharedDate = (a.d && a.d === b.d) ? a.d : "";
-        const shared = phrase("HW4+HW3", sharedDate, sharedCc, sharedModels);
-        if (shared) lines.push(shared);
-        if (only4cc.length || only4m.length) {
-          const l4 = phrase("HW4", a.d, only4cc, only4m);
-          if (l4) lines.push(l4);
-        }
-        if (only3cc.length || only3m.length) {
-          const l3 = phrase("HW3", b.d, only3cc, only3m);
-          if (l3) lines.push(l3);
-        }
-      } else if (has4 || has3) {
-        const key = has4 ? "hw4" : "hw3";
-        const p = pack(key);
-        const one = phrase(has4 ? "HW4" : "HW3", p.d, p.cc, p.models);
-        if (one) lines.push(one);
-      }
-      if (!lines.length && (codes.length || m.last || m.first)) {
-        const d = fmtDate(m.last || m.first);
-        lines.push("Last seen" + (d ? " on " + d : "") + (codes.length ? " in " + codes.join(", ") : ""));
-      }
-      if (onlyHw === "4" || onlyHw === "3") {
-        const key = onlyHw === "4" ? "hw4" : "hw3";
-        const label = onlyHw === "4" ? "HW4" : "HW3";
-        const p = pack(key);
-        const line = phrase(label, p.d, p.cc, p.models);
-        const carBits = [];
-        (cars || []).forEach(car => {
-          if (!carHasVersion(car, version)) return;
-          if (String(car.hw || "") !== onlyHw) return;
-          const cc = carCountry(car);
-          const model = modelLabel(car.model).replace("Model ", "M") || "car";
-          if (cc) carBits.push(cc + " on " + model + " (from a saved car)");
-        });
-        if (line && carBits.length) return line + "<br>" + label + " also on a saved car in " + carBits.join(", ");
-        if (line) return line;
-        if (carBits.length) return label + " on a saved car in " + carBits.join(", ") + " — not in tracker samples";
-        return "—";
-      }
-      if (!lines.length) return "Seen in — (no country samples in this snapshot or saved cars)";
-      return lines.join("<br>");
+      const by = (m.seenByHw || {})[key] || {};
+      const codes = (by.countries && by.countries.length ? by.countries : []).map(iso2).filter(c => c.length === 2);
+      const d = fmtDate(by.last || "");
+      return { codes, d };
     }
 
-
+    function seenLines(version, onlyHw) {
+      const order = onlyHw === "4" ? ["hw4"] : onlyHw === "3" ? ["hw3"] : ["hw3", "hw4"];
+      const lines = [];
+      order.forEach(key => {
+        const label = key === "hw4" ? "HW4" : "HW3";
+        const p = hwPack(version, key);
+        if (!p.codes.length && !p.d) return;
+        let line = label + ": Last seen";
+        if (p.d) line += " on " + p.d;
+        if (p.codes.length) line += " in " + p.codes.join(", ");
+        lines.push(line + ".");
+      });
+      if (!lines.length) {
+        const owners = ownerCountriesFor(version);
+        const carHw = (cars || []).find(c => carHasVersion(c, version));
+        if (carHw) {
+          const label = String(carHw.hw || "") === "4" ? "HW4" : "HW3";
+          const cc = carCountry(carHw);
+          lines.push(label + ": Last seen" + (cc ? " in " + cc : "") + " on a saved car.");
+        }
+      }
+      return lines.join("<br>") || "—";
+    }
 
     function oldestLastSeen(version) {
       const m = metaFor(version);
@@ -911,7 +885,7 @@ const APP_VERSION = "5.25";
           <td>${r.fleet}</td>
           <td>${fmtDate(firstSeenDate(r.version, r.first)) || "—"}</td>
           <td>${seenLines(r.version, hwFilter)}</td>
-          <td>${[includesLine(r.version), noteForFilter(r.note, hwFilter), fsdSeenNote(r.version, r.fsd, hwFilter, document.getElementById("f-cc").value)].filter(Boolean).join(" ") || "—"}</td>
+          <td>${[versionSeenNote(r.version, hwFilter), fsdSeenNote(r.version, r.fsd, hwFilter, document.getElementById("f-cc").value)].filter(Boolean).join(" ") || "—"}</td>
         </tr>`;
       }).join("");
       document.getElementById("table-count").textContent = rows.length + " rows";
