@@ -1,1 +1,384 @@
-CHUNK0_CONTENT_HERE_WILL_REPLACE
+{
+  "snapshot": "2026-12-28",
+  "date": "2026-12-28",
+  "tree": {
+    "name": "2026",
+    "children": [
+      {
+        "name": "2026.44",
+        "children": [
+          {
+            "name": "2026.44.25",
+            "children": [
+              {
+                "name": "2026.44.25.11",
+                "leafState": {
+                  "metaChecked": "2026-12-28"
+                },
+                "meta": {
+                  "first": "2026-12-22",
+                  "last": "2026-12-26",
+                  "hw": "HW4",
+                  "fsd": "HW4 has FSD v15.1.4.",
+                  "seenByHw": {
+                    "hw4": {
+                      "last": "2026-12-26",
+                      "countries": [
+                        "US"
+                      ],
+                      "models": [
+                        "MS",
+                        "MX",
+                        "M3",
+                        "MY"
+                      ]
+                    }
+                  },
+                  "seenIn": [
+                    "US"
+                  ],
+                  "note": "FSD v15.1.4 early access in United States. First seen 22-Dec-26."
+                }
+              },
+              {
+                "name": "2026.44.25.12",
+                "leafState": {
+                  "metaChecked": "2026-12-28"
+                },
+                "meta": {
+                  "first": "2026-12-22",
+                  "last": "2026-12-27",
+                  "hw": "HW4",
+                  "fsd": "HW4 has FSD v15.1.6.",
+                  "seenByHw": {
+                    "hw4": {
+                      "last": "2026-12-27",
+                      "countries": [
+                        "US",
+                        "CA"
+                      ],
+                      "models": [
+                        "MS",
+                        "MX",
+                        "M3",
+                        "MY",
+                        "CT"
+                      ]
+                    }
+                  },
+                  "seenIn": [
+                    "US",
+                    "CA"
+                  ],
+                  "note": "FSD v15.1.6 in North America. First seen 22-Dec-26."
+                }
+              },
+              {
+                "name": "2026.44.25.15",
+                "leafState": {
+                  "metaChecked": "2026-12-28"
+                },
+                "meta": {
+                  "first": "2026-12-25",
+                  "last": "2026-12-27",
+                  "hw": "HW4",
+                  "fsd": "HW4 has FSD v15.2.",
+                  "seenByHw": {
+                    "hw4": {
+                      "last": "2026-12-27",
+                      "countries": [
+                        "US",
+                        "CA"
+                      ],
+                      "models": [
+                        "MS",
+                        "M3",
+                        "MY",
+                        "CT"
+                      ]
+                    }
+                  },
+                  "seenIn": [
+                    "US",
+                    "CA"
+                  ],
+                  "note": "FSD v15.2 rolling out in United States and Canada. First seen 25-Dec-26."
+                }
+              },
+              {
+                "name": "2026.44.25.2",
+                "leafState": {
+                  "metaChecked": "2026-12-28"
+                },
+                "meta": {
+                  "first": "2026-12-20",
+                  "last": "2026-12-27",
+                  "hw": "HW3 + HW4",
+                  "fsd": "HW4 has FSD v14.3.13. HW3 has FSD v14.3 Lite.",
+                  "seenByHw": {
+                    "hw4": {
+                      "last": "2026-12-27",
+                      "countries": [
+                        "US",
+                        "NZ"
+                      ],
+                      "models": [
+                        "M3",
+                        "MY"
+                      ]
+                    },
+                    "hw3": {
+                      "last": "2026-12-27",
+                      "countries": [
+                        "US"
+                      ],
+                      "models": [
+                        "M3"
+                      ]
+                    }
+                  },
+                  "seenIn": [
+                    "US",
+                    "NZ"
+                  ],
+                  "note": "Includes New Zealand sightings. First seen 20-Dec-26."
+                }
+              },
+              {
+                "name": "2026.44.25.4",
+                "leafState": {
+                  "metaChecked": "2026-12-28"
+                },
+                "meta": {
+                  "first": "2026-12-24",
+                  "last": "2026-12-27",
+                  "hw": "HW3 + HW4",
+                  "fsd": "HW4 has FSD v14.3.13. HW3 has FSD v14.3 Lite.",
+                  "seenByHw": {
+                    "hw4": {
+                      "last": "2026-12-27",
+                      "countries": [
+                        "US",
+                        "CA",
+                        "GB",
+                        "DE",
+                        "TW",
+                        "AE",
+                        "IL",
+                        "MY",
+                        "TH",
+                        "TR",
+                        "SG"
+                      ],
+                      "models": [
+                        "MS",
+                        "MX",
+                        "M3",
+                        "MY"
+                      ]
+                    },
+                    "hw3": {
+                      "last": "2026-12-27",
+                      "countries": [
+                        "US",
+                        "CA"
+                      ],
+                      "models": [
+                        "M3",
+                        "MY"
+                      ]
+                    }
+                  },
+                  "seenIn": [
+                    "US",
+                    "CA",
+                    "GB",
+                    "DE",
+                    "TW",
+                    "AE",
+                    "IL",
+                    "MY",
+                    "TH",
+                    "TR",
+                    "SG"
+                  ],
+                  "note": "Wide rollout in North America and Europe. First seen 24-Dec-26."
+                }
+              },
+              {
+                "name": "2026.44.25.6",
+                "leafState": {
+                  "metaChecked": "2026-12-28"
+                },
+                "meta": {
+                  "first": "2026-12-13",
+                  "last": "2026-12-20",
+                  "hw": "HW4",
+                  "fsd": "HW4 has FSD v15.1.1.",
+                  "seenByHw": {
+                    "hw4": {
+                      "last": "2026-12-20",
+                      "countries": [
+                        "US",
+                        "CA"
+                      ],
+                      "models": [
+                        "MY",
+                        "M3",
+                        "CT"
+                      ]
+                    }
+                  },
+                  "seenIn": [
+                    "US",
+                    "CA"
+                  ],
+                  "note": "First FSD v15 on Holiday branch. First seen 13-Dec-26."
+                }
+              },
+              {
+                "name": "2026.44.25.7",
+                "leafState": {
+                  "metaChecked": "2026-12-28"
+                },
+                "meta": {
+                  "first": "2026-12-14",
+                  "last": "2026-12-25",
+                  "hw": "HW4",
+                  "fsd": "HW4 has FSD v15.1.2.",
+                  "seenByHw": {
+                    "hw4": {
+                      "last": "2026-12-25",
+                      "countries": [
+                        "US"
+                      ],
+                      "models": [
+                        "MY",
+                        "M3"
+                      ]
+                    }
+                  },
+                  "seenIn": [
+                    "US"
+                  ],
+                  "note": "FSD v15.1.2. First seen 14-Dec-26."
+                }
+              },
+              {
+                "name": "2026.44.25.8",
+                "leafState": {
+                  "metaChecked": "2026-12-28"
+                },
+                "meta": {
+                  "first": "2026-12-17",
+                  "last": "2026-12-26",
+                  "hw": "HW4",
+                  "fsd": "HW4 has FSD v15.1.3.",
+                  "seenByHw": {
+                    "hw4": {
+                      "last": "2026-12-26",
+                      "countries": [
+                        "US",
+                        "CA"
+                      ],
+                      "models": [
+                        "M3",
+                        "MY",
+                        "CT"
+                      ]
+                    }
+                  },
+                  "seenIn": [
+                    "US",
+                    "CA"
+                  ],
+                  "note": "FSD v15.1.3 in North America. First seen 17-Dec-26."
+                }
+              }
+            ]
+          },
+          {
+            "name": "2026.44.26",
+            "leafState": {
+              "metaChecked": "2026-12-28"
+            },
+            "meta": {
+              "first": "2026-12-19",
+              "last": "2026-12-27",
+              "hw": "HW3 + HW4",
+              "fsd": "HW4 has FSD v14.3.13. HW3 has FSD v14.3 Lite.",
+              "seenByHw": {
+                "hw4": {
+                  "last": "2026-12-27",
+                  "countries": [
+                    "AU",
+                    "NZ"
+                  ],
+                  "models": [
+                    "M3",
+                    "MY"
+                  ]
+                },
+                "hw3": {
+                  "last": "2026-12-27",
+                  "countries": [
+                    "AU",
+                    "NZ"
+                  ],
+                  "models": [
+                    "M3",
+                    "MY"
+                  ]
+                }
+              },
+              "seenIn": [
+                "AU",
+                "NZ"
+              ],
+              "note": "Holiday Update and FSD v14.3.13 for HW4 plus v14 Lite for HW3 in Australia and New Zealand. First seen 19-Dec-26."
+            }
+          }
+        ]
+      },
+      {
+        "name": "2026.45",
+        "children": [
+          {
+            "name": "2026.45.100",
+            "leafState": {
+              "metaChecked": "2026-12-28"
+            },
+            "meta": {
+              "first": "2026-12-23",
+              "last": "2026-12-27",
+              "hw": "HW4",
+              "fsd": "No FSD found on this exact build",
+              "seenByHw": {
+                "hw4": {
+                  "last": "2026-12-27",
+                  "countries": [
+                    "NL",
+                    "DE",
+                    "FR",
+                    "GB"
+                  ],
+                  "models": [
+                    "M3",
+                    "MY"
+                  ]
+                }
+              },
+              "seenIn": [
+                "NL",
+                "DE",
+                "FR",
+                "GB"
+              ],
+              "note": "Europe rollout. First seen 23-Dec-26."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
