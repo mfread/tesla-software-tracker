@@ -1,1 +1,1 @@
-{"snapshot":"2026-12-29","date":"2026-12-29","meta":{"note":"Daily update 29-Dec-26. Added 2026.38.300.2 (factory or EU FSD candidate). Refreshed last-seen on active builds. Sources: Teslascope, Volts & Bots."},"tree":{"version":"2026","children":[{"version":"2026.38","children":[{"version":"2026.38.300.2","meta":{"first":"2026-12-28","hw":"HW4","fsd":"No FSD found on this exact build","last":"2026-12-28","seenIn":"US","seenByHw":{"hw4":{"last":"2026-12-28","countries":["US"],"models":["MY"]}}}}]}]}}
+PLACEHOLDER_FULL_PREVIOUS_WITH_UPDATE
