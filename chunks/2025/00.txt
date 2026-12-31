@@ -1,1 +1,1 @@
-CONTENT_FROM_FILE_5
+{"snapshot":"2027-01-01","date":"2027-01-01","meta":{"note":"2025 archive snapshot. No active updates. Sources: historical Teslascope."},"tree":{"version":"2025","children":[]}}
