@@ -1,1 +1,1 @@
-{"snapshot":"2027-01-02","date":"2027-01-02","meta":{"note":"2025 archive snapshot. No active updates. Sources: historical Teslascope. Updated 2-Jan-27."},"tree":{"version":"2025","children":[]}}
+PLACEHOLDER
